@@ -330,25 +330,25 @@ export function MenuView({
   return (
     <div className="flex-1 flex flex-col p-4 lg:p-6 max-w-[1440px] w-full mx-auto overflow-y-auto">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-[#DEDFD8]">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-[#E3DAD0]">
         <div>
-          <h1 className="text-[24px] font-semibold text-[#282824] leading-tight">
+          <h1 className="text-[24px] font-semibold text-[#211814] leading-tight">
             Menu & Modifiers
           </h1>
-          <p className="text-[13px] text-[#63635D] mt-0.5">
+          <p className="text-[13px] text-[#64564E] mt-0.5">
             Configure dishes, prices, 86 availability, and modifier option groups
           </p>
         </div>
 
         {/* Top Tab Toggle: Items vs Modifiers */}
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-md border border-[#DEDFD8] bg-white p-0.5">
+          <div className="inline-flex rounded-md border border-[#E3DAD0] bg-white p-0.5">
             <button
               onClick={() => setActiveTab('items')}
               className={`px-3 py-1.5 text-[13px] font-semibold rounded flex items-center gap-1.5 transition-colors ${
                 activeTab === 'items'
-                  ? 'bg-[#282824] text-white'
-                  : 'text-[#63635D] hover:text-[#282824]'
+                  ? 'bg-[#211814] text-white'
+                  : 'text-[#64564E] hover:text-[#211814]'
               }`}
             >
               <Layers className="w-4 h-4" />
@@ -358,8 +358,8 @@ export function MenuView({
               onClick={() => setActiveTab('modifiers')}
               className={`px-3 py-1.5 text-[13px] font-semibold rounded flex items-center gap-1.5 transition-colors ${
                 activeTab === 'modifiers'
-                  ? 'bg-[#282824] text-white'
-                  : 'text-[#63635D] hover:text-[#282824]'
+                  ? 'bg-[#211814] text-white'
+                  : 'text-[#64564E] hover:text-[#211814]'
               }`}
             >
               <Sliders className="w-4 h-4" />
@@ -370,7 +370,7 @@ export function MenuView({
           {activeTab === 'items' && (
             <button
               onClick={() => handleOpenItemForm()}
-              className="h-[38px] px-4 rounded-md bg-[#3D580B] text-white text-[13px] font-semibold hover:bg-[#314609] transition-colors flex items-center gap-1.5"
+              className="h-[38px] px-4 rounded-md bg-[#7A262E] text-white text-[13px] font-semibold hover:bg-[#611D24] transition-colors flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               New Item
@@ -380,7 +380,7 @@ export function MenuView({
           {activeTab === 'modifiers' && (
             <button
               onClick={() => handleOpenGroupModal()}
-              className="h-[38px] px-4 rounded-md bg-[#3D580B] text-white text-[13px] font-semibold hover:bg-[#314609] transition-colors flex items-center gap-1.5"
+              className="h-[38px] px-4 rounded-md bg-[#7A262E] text-white text-[13px] font-semibold hover:bg-[#611D24] transition-colors flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               New Group
@@ -394,8 +394,8 @@ export function MenuView({
         <div className="flex flex-col md:flex-row gap-6 my-4 flex-1">
           {/* Category List Sidebar (Left) */}
           <div className="w-full md:w-[240px] flex flex-col gap-2 shrink-0">
-            <div className="flex items-center justify-between pb-1 border-b border-[#DEDFD8]">
-              <span className="text-[12px] font-bold uppercase tracking-wider text-[#63635D]">
+            <div className="flex items-center justify-between pb-1 border-b border-[#E3DAD0]">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-[#64564E]">
                 Categories
               </span>
             </div>
@@ -405,12 +405,12 @@ export function MenuView({
                 onClick={() => setSelectedCategory('all')}
                 className={`p-2.5 rounded-lg text-left text-[14px] font-semibold flex items-center justify-between transition-colors ${
                   selectedCategory === 'all'
-                    ? 'bg-[#EDF3E4] text-[#3D580B] border border-[#3D580B]'
-                    : 'bg-white text-[#282824] border border-[#DEDFD8] hover:bg-[#F7F6F3]'
+                    ? 'bg-[#F7ECEE] text-[#7A262E] border border-[#7A262E]'
+                    : 'bg-white text-[#211814] border border-[#E3DAD0] hover:bg-[#F8F4EE]'
                 }`}
               >
                 <span>All Items</span>
-                <span className="text-[12px] tabular-nums font-normal text-[#63635D]">
+                <span className="text-[12px] tabular-nums font-normal text-[#64564E]">
                   {menuItems.filter((i) => !i.archived).length}
                 </span>
               </button>
@@ -426,8 +426,8 @@ export function MenuView({
                       key={cat.id}
                       className={`p-2 rounded-lg text-left text-[13px] flex items-center justify-between border transition-colors ${
                         isSelected
-                          ? 'bg-[#EDF3E4] text-[#3D580B] border-[#3D580B] font-semibold'
-                          : 'bg-white text-[#282824] border-[#DEDFD8] hover:bg-[#F7F6F3]'
+                          ? 'bg-[#F7ECEE] text-[#7A262E] border-[#7A262E] font-semibold'
+                          : 'bg-white text-[#211814] border-[#E3DAD0] hover:bg-[#F8F4EE]'
                       }`}
                     >
                       <button
@@ -435,7 +435,7 @@ export function MenuView({
                         className="flex-1 text-left flex items-center justify-between pr-2"
                       >
                         <span className="truncate">{cat.name}</span>
-                        <span className="text-[11px] text-[#63635D] tabular-nums">
+                        <span className="text-[11px] text-[#64564E] tabular-nums">
                           {count}
                         </span>
                       </button>
@@ -445,7 +445,7 @@ export function MenuView({
                         <button
                           onClick={() => handleMoveCategory(idx, 'up')}
                           disabled={idx === 0}
-                          className="p-1 text-[#63635D] disabled:opacity-20 hover:text-black"
+                          className="p-1 text-[#64564E] disabled:opacity-20 hover:text-black"
                           title="Move category up"
                         >
                           <ArrowUp className="w-3 h-3" />
@@ -453,7 +453,7 @@ export function MenuView({
                         <button
                           onClick={() => handleMoveCategory(idx, 'down')}
                           disabled={idx === categories.length - 1}
-                          className="p-1 text-[#63635D] disabled:opacity-20 hover:text-black"
+                          className="p-1 text-[#64564E] disabled:opacity-20 hover:text-black"
                           title="Move category down"
                         >
                           <ArrowDown className="w-3 h-3" />
@@ -461,7 +461,7 @@ export function MenuView({
                         <button
                           onClick={() => handleToggleCategoryVisible(cat)}
                           className={`p-1 ${
-                            cat.visible ? 'text-[#256044]' : 'text-[#AD3030]'
+                            cat.visible ? 'text-[#245C42]' : 'text-[#A82D2D]'
                           }`}
                           title={
                             cat.visible
@@ -487,23 +487,23 @@ export function MenuView({
             {/* Search filter bar + View toggle */}
             <div className="flex items-center gap-2">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#63635D] absolute left-3 top-3.5" />
+                <Search className="w-4 h-4 text-[#64564E] absolute left-3 top-3.5" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by item name, code or description..."
-                  className="h-[44px] pl-9 pr-3 w-full rounded-lg border border-[#DEDFD8] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#3D580B]"
+                  className="h-[44px] pl-9 pr-3 w-full rounded-lg border border-[#E3DAD0] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#7A262E]"
                 />
               </div>
-              <div className="inline-flex rounded-lg border border-[#DEDFD8] bg-white p-0.5 shrink-0">
+              <div className="inline-flex rounded-lg border border-[#E3DAD0] bg-white p-0.5 shrink-0">
                 <button
                   type="button"
                   aria-label="Table view"
                   aria-pressed={itemsViewMode === 'table'}
                   onClick={() => setItemsViewMode('table')}
                   className={`w-11 h-10 rounded-md flex items-center justify-center ${
-                    itemsViewMode === 'table' ? 'bg-[#282824] text-white' : 'text-[#282824]'
+                    itemsViewMode === 'table' ? 'bg-[#211814] text-white' : 'text-[#211814]'
                   }`}
                 >
                   <List className="w-4 h-4" />
@@ -514,7 +514,7 @@ export function MenuView({
                   aria-pressed={itemsViewMode === 'grid'}
                   onClick={() => setItemsViewMode('grid')}
                   className={`w-11 h-10 rounded-md flex items-center justify-center ${
-                    itemsViewMode === 'grid' ? 'bg-[#282824] text-white' : 'text-[#282824]'
+                    itemsViewMode === 'grid' ? 'bg-[#211814] text-white' : 'text-[#211814]'
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -530,7 +530,7 @@ export function MenuView({
                 {filteredItems.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white border border-[#DEDFD8] rounded-[10px] overflow-hidden flex flex-col"
+                    className="bg-white border border-[#E3DAD0] rounded-[10px] overflow-hidden flex flex-col"
                   >
                     <div className="relative">
                       <StationChip station={item.station} />
@@ -543,21 +543,21 @@ export function MenuView({
                     </div>
                     <div className="p-3 flex-1 flex flex-col justify-between gap-2">
                       <div>
-                        <div className="font-serif font-semibold text-[15px] leading-[19px] text-[#282824] line-clamp-2">
+                        <div className="font-serif font-semibold text-[15px] leading-[19px] text-[#211814] line-clamp-2">
                           {item.name}
                         </div>
-                        <div className="mt-1 font-bold text-[15px] tabular-nums text-[#282824]">
+                        <div className="mt-1 font-bold text-[15px] tabular-nums text-[#211814]">
                           {formatCents(item.priceCents)}
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 pt-2 border-t border-[#DEDFD8]">
+                      <div className="flex items-center gap-1.5 pt-2 border-t border-[#E3DAD0]">
                         <button
                           type="button"
                           onClick={() => handleToggleAvailable(item)}
                           className={`flex-1 h-11 px-2 rounded text-[12px] font-semibold border ${
                             item.available
-                              ? 'bg-[#EAF5EE] text-[#256044] border-[#256044]/30'
-                              : 'bg-[#FDECEC] text-[#AD3030] border-[#AD3030]/30'
+                              ? 'bg-[#E9F4EE] text-[#245C42] border-[#245C42]/30'
+                              : 'bg-[#FCEBEB] text-[#A82D2D] border-[#A82D2D]/30'
                           }`}
                         >
                           {item.available ? 'Available' : "86'd"}
@@ -565,7 +565,7 @@ export function MenuView({
                         <button
                           type="button"
                           onClick={() => handleOpenItemForm(item)}
-                          className="h-11 px-3 rounded border border-[#DEDFD8] bg-white text-[12px] font-semibold text-[#282824] hover:bg-[#F7F6F3]"
+                          className="h-11 px-3 rounded border border-[#E3DAD0] bg-white text-[12px] font-semibold text-[#211814] hover:bg-[#F8F4EE]"
                         >
                           Edit
                         </button>
@@ -576,11 +576,11 @@ export function MenuView({
               </div>
             ) : (
             /* Table */
-            <div className="bg-white rounded-lg border border-[#DEDFD8] overflow-hidden flex flex-col">
+            <div className="bg-white rounded-lg border border-[#E3DAD0] overflow-hidden flex flex-col">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-[13px] border-collapse">
                   <thead>
-                    <tr className="border-b border-[#DEDFD8] bg-[#F7F6F3] text-[11px] font-semibold text-[#63635D] uppercase tracking-wider">
+                    <tr className="border-b border-[#E3DAD0] bg-[#F8F4EE] text-[11px] font-semibold text-[#64564E] uppercase tracking-wider">
                       <th className="p-3">Name & Code</th>
                       <th className="p-3">Category</th>
                       <th className="p-3">Base Price</th>
@@ -591,10 +591,10 @@ export function MenuView({
                       <th className="p-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DEDFD8]">
+                  <tbody className="divide-y divide-[#E3DAD0]">
                     {filteredItems.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="p-8 text-center text-[#63635D]">
+                        <td colSpan={8} className="p-8 text-center text-[#64564E]">
                           No menu items match the current filter.
                         </td>
                       </tr>
@@ -602,8 +602,8 @@ export function MenuView({
                       filteredItems.map((item) => (
                         <tr
                           key={item.id}
-                          className={`hover:bg-[#F7F6F3]/70 transition-colors ${
-                            !item.available ? 'bg-[#F7F6F3]/40' : ''
+                          className={`hover:bg-[#F8F4EE]/70 transition-colors ${
+                            !item.available ? 'bg-[#F8F4EE]/40' : ''
                           }`}
                         >
                           <td className="p-3">
@@ -616,25 +616,25 @@ export function MenuView({
                                 className="w-[60px] h-[40px] shrink-0"
                               />
                               <div>
-                                <span className="font-semibold text-[#282824] block leading-tight font-serif text-[15px]">
+                                <span className="font-semibold text-[#211814] block leading-tight font-serif text-[15px]">
                                   {item.name}
                                 </span>
-                                <span className="text-[11px] text-[#63635D]">
+                                <span className="text-[11px] text-[#64564E]">
                                   {item.code}
                                 </span>
                               </div>
                             </div>
                           </td>
 
-                          <td className="p-3 capitalize text-[#63635D]">
+                          <td className="p-3 capitalize text-[#64564E]">
                             {item.category}
                           </td>
 
-                          <td className="p-3 font-bold tabular-nums text-[#282824]">
+                          <td className="p-3 font-bold tabular-nums text-[#211814]">
                             {formatCents(item.priceCents)}
                           </td>
 
-                          <td className="p-3 text-[#63635D]">
+                          <td className="p-3 text-[#64564E]">
                             {stationLabel(item.station)}
                           </td>
 
@@ -642,8 +642,8 @@ export function MenuView({
                             <span
                               className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${
                                 item.taxCategory === 'standard'
-                                  ? 'bg-[#EAF5EE] text-[#256044]'
-                                  : 'bg-[#F7F6F3] text-[#63635D] border border-[#DEDFD8]'
+                                  ? 'bg-[#E9F4EE] text-[#245C42]'
+                                  : 'bg-[#F8F4EE] text-[#64564E] border border-[#E3DAD0]'
                               }`}
                             >
                               {item.taxCategory === 'standard' ? 'Standard 8.25%' : 'Tax exempt'}
@@ -652,11 +652,11 @@ export function MenuView({
 
                           <td className="p-3 text-center tabular-nums font-semibold">
                             {item.modifierGroupIds.length > 0 ? (
-                              <span className="px-2 py-0.5 rounded-full bg-[#EDF3E4] text-[#3D580B] text-[11px]">
+                              <span className="px-2 py-0.5 rounded-full bg-[#F7ECEE] text-[#7A262E] text-[11px]">
                                 {item.modifierGroupIds.length} groups
                               </span>
                             ) : (
-                              <span className="text-[#63635D] text-[11px]">None</span>
+                              <span className="text-[#64564E] text-[11px]">None</span>
                             )}
                           </td>
 
@@ -666,8 +666,8 @@ export function MenuView({
                               onClick={() => handleToggleAvailable(item)}
                               className={`h-[30px] px-2.5 rounded text-[12px] font-semibold border transition-colors flex items-center gap-1.5 ${
                                 item.available
-                                  ? 'bg-[#EAF5EE] text-[#256044] border-[#256044]/30 hover:bg-[#d8edd0]'
-                                  : 'bg-[#FDECEC] text-[#AD3030] border-[#AD3030]/30 hover:bg-[#fad4d4]'
+                                  ? 'bg-[#E9F4EE] text-[#245C42] border-[#245C42]/30 hover:bg-[#d8edd0]'
+                                  : 'bg-[#FCEBEB] text-[#A82D2D] border-[#A82D2D]/30 hover:bg-[#fad4d4]'
                               }`}
                             >
                               {item.available ? (
@@ -689,14 +689,14 @@ export function MenuView({
                             <div className="flex items-center justify-end gap-1">
                               <button
                                 onClick={() => handleOpenItemForm(item)}
-                                className="p-1.5 rounded text-[#63635D] hover:text-[#282824] hover:bg-[#F7F6F3]"
+                                className="p-1.5 rounded text-[#64564E] hover:text-[#211814] hover:bg-[#F8F4EE]"
                                 title="Edit item details"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => handleArchiveItem(item)}
-                                className="p-1.5 rounded text-[#AD3030] hover:bg-[#FDECEC]"
+                                className="p-1.5 rounded text-[#A82D2D] hover:bg-[#FCEBEB]"
                                 title="Archive item"
                               >
                                 <Archive className="w-3.5 h-3.5" />
@@ -720,15 +720,15 @@ export function MenuView({
             {modifierGroups.map((group) => (
               <div
                 key={group.id}
-                className="p-4 rounded-lg border border-[#DEDFD8] bg-white flex flex-col justify-between gap-3"
+                className="p-4 rounded-lg border border-[#E3DAD0] bg-white flex flex-col justify-between gap-3"
               >
                 <div>
-                  <div className="flex items-start justify-between pb-2 border-b border-[#DEDFD8]">
+                  <div className="flex items-start justify-between pb-2 border-b border-[#E3DAD0]">
                     <div>
-                      <h3 className="font-bold text-[16px] text-[#282824]">
+                      <h3 className="font-bold text-[16px] text-[#211814]">
                         {group.name}
                       </h3>
-                      <span className="text-[12px] text-[#63635D]">
+                      <span className="text-[12px] text-[#64564E]">
                         {group.selectionType === 'single'
                           ? 'Single selection'
                           : `Multi-select (min ${group.minRequired}, max ${group.maxAllowed})`}
@@ -736,7 +736,7 @@ export function MenuView({
                     </div>
                     <button
                       onClick={() => handleOpenGroupModal(group)}
-                      className="p-1.5 rounded text-[#63635D] hover:text-[#282824] hover:bg-[#F7F6F3]"
+                      className="p-1.5 rounded text-[#64564E] hover:text-[#211814] hover:bg-[#F8F4EE]"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>
@@ -747,10 +747,10 @@ export function MenuView({
                     {group.options.map((opt) => (
                       <div
                         key={opt.id}
-                        className="flex justify-between items-center text-[13px] py-1 border-b border-[#DEDFD8]/40"
+                        className="flex justify-between items-center text-[13px] py-1 border-b border-[#E3DAD0]/40"
                       >
-                        <span className="text-[#282824]">{opt.name}</span>
-                        <span className="font-semibold tabular-nums text-[#63635D]">
+                        <span className="text-[#211814]">{opt.name}</span>
+                        <span className="font-semibold tabular-nums text-[#64564E]">
                           {opt.priceDeltaCents > 0
                             ? `+${formatCents(opt.priceDeltaCents)}`
                             : 'No charge'}
@@ -760,9 +760,9 @@ export function MenuView({
                   </div>
                 </div>
 
-                <div className="pt-2 text-[12px] text-[#63635D]">
+                <div className="pt-2 text-[12px] text-[#64564E]">
                   {group.minRequired > 0 ? (
-                    <span className="text-[#3D580B] font-semibold">
+                    <span className="text-[#7A262E] font-semibold">
                       Required choice for guest
                     </span>
                   ) : (
@@ -779,16 +779,16 @@ export function MenuView({
       {isItemModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 overflow-y-auto">
           <div 
-            className="bg-white rounded-lg border border-[#DEDFD8] w-full max-w-lg p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-lg border border-[#E3DAD0] w-full max-w-lg p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
             style={{ boxShadow: '0 8px 24px rgba(35,30,20,0.14)' }}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#DEDFD8]">
-              <h3 className="font-semibold text-[17px] text-[#282824]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E3DAD0]">
+              <h3 className="font-semibold text-[17px] text-[#211814]">
                 {editingItem ? `Edit ${editingItem.name}` : 'New Menu Item'}
               </h3>
               <button
                 onClick={() => setIsItemModalOpen(false)}
-                className="text-[#63635D] hover:text-[#282824]"
+                className="text-[#64564E] hover:text-[#211814]"
               >
                 ✕
               </button>
@@ -796,7 +796,7 @@ export function MenuView({
 
             <div className="flex flex-col gap-3 text-[13px]">
               {/* Photo field */}
-              <div className="p-3 rounded-lg bg-[#F7F6F3] border border-[#DEDFD8] flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div className="p-3 rounded-lg bg-[#F8F4EE] border border-[#E3DAD0] flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <DishImage
                   item={{
                     name: formName || 'New Dish',
@@ -818,11 +818,11 @@ export function MenuView({
                       setPickerAlt(formImageAlt);
                       setIsPhotoPickerOpen(true);
                     }}
-                    className="h-11 px-4 rounded-lg border border-[#DEDFD8] bg-white text-[13px] font-semibold text-[#282824] hover:bg-[#F7F6F3]"
+                    className="h-11 px-4 rounded-lg border border-[#E3DAD0] bg-white text-[13px] font-semibold text-[#211814] hover:bg-[#F8F4EE]"
                   >
                     Choose photo
                   </button>
-                  <p className="text-[12px] text-[#63635D]">
+                  <p className="text-[12px] text-[#64564E]">
                     Photos come from the built-in library. Counter does not upload files.
                   </p>
                 </div>
@@ -830,7 +830,7 @@ export function MenuView({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Item Name *
                   </label>
                   <input
@@ -838,11 +838,11 @@ export function MenuView({
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="e.g. Sourdough Loaf"
-                    className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[13px]"
+                    className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[13px]"
                   />
                 </div>
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Short Code
                   </label>
                   <input
@@ -850,20 +850,20 @@ export function MenuView({
                     value={formCode}
                     onChange={(e) => setFormCode(e.target.value)}
                     placeholder="e.g. STR-01"
-                    className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[13px]"
+                    className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[13px]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Category *
                   </label>
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[13px] bg-white capitalize"
+                    className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[13px] bg-white capitalize"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -873,7 +873,7 @@ export function MenuView({
                   </select>
                 </div>
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Base Price ($) *
                   </label>
                   <input
@@ -881,20 +881,20 @@ export function MenuView({
                     step="0.01"
                     value={formPriceDollars}
                     onChange={(e) => setFormPriceDollars(e.target.value)}
-                    className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[14px] font-bold tabular-nums"
+                    className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[14px] font-bold tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Preparation Station
                   </label>
                   <select
                     value={formStation}
                     onChange={(e) => setFormStation(e.target.value as Station)}
-                    className="h-[44px] px-3 w-full rounded border border-[#DEDFD8] text-[13px] bg-white"
+                    className="h-[44px] px-3 w-full rounded border border-[#E3DAD0] text-[13px] bg-white"
                   >
                     {STATIONS.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -904,13 +904,13 @@ export function MenuView({
                   </select>
                 </div>
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Tax Treatment
                   </label>
                   <select
                     value={formTaxRate}
                     onChange={(e) => setFormTaxRate(e.target.value as 'standard' | 'exempt')}
-                    className="h-[44px] px-3 w-full rounded border border-[#DEDFD8] text-[13px] bg-white"
+                    className="h-[44px] px-3 w-full rounded border border-[#E3DAD0] text-[13px] bg-white"
                   >
                     <option value="standard">Standard 8.25%</option>
                     <option value="exempt">Tax exempt</option>
@@ -919,9 +919,9 @@ export function MenuView({
               </div>
 
               {/* Stock fieldset */}
-              <fieldset className="p-3 rounded-lg border border-[#DEDFD8] space-y-3">
+              <fieldset className="p-3 rounded-lg border border-[#E3DAD0] space-y-3">
                 <div className="flex items-center justify-between">
-                  <legend className="text-[13px] font-semibold text-[#282824]">Stock</legend>
+                  <legend className="text-[13px] font-semibold text-[#211814]">Stock</legend>
                   <label className="flex items-center gap-2 text-[13px] font-medium cursor-pointer">
                     <span>Track portions</span>
                     <button
@@ -930,7 +930,7 @@ export function MenuView({
                       aria-checked={formTrackStock}
                       onClick={() => setFormTrackStock((v) => !v)}
                       className={`w-12 h-7 rounded-full transition-colors p-0.5 ${
-                        formTrackStock ? 'bg-[#3D580B]' : 'bg-[#DEDFD8]'
+                        formTrackStock ? 'bg-[#7A262E]' : 'bg-[#E3DAD0]'
                       }`}
                     >
                       <span
@@ -944,17 +944,17 @@ export function MenuView({
                 {formTrackStock && (
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <label className="block text-[12px] text-[#63635D] mb-1">On hand</label>
+                      <label className="block text-[12px] text-[#64564E] mb-1">On hand</label>
                       <input
                         type="number"
                         min={0}
                         value={formStockOnHand}
                         onChange={(e) => setFormStockOnHand(e.target.value)}
-                        className="h-11 px-2.5 w-full rounded border border-[#DEDFD8] tabular-nums"
+                        className="h-11 px-2.5 w-full rounded border border-[#E3DAD0] tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-[12px] text-[#63635D] mb-1">Par level</label>
+                      <label className="block text-[12px] text-[#64564E] mb-1">Par level</label>
                       <input
                         type="number"
                         min={0}
@@ -963,11 +963,11 @@ export function MenuView({
                           setFormParLevel(e.target.value);
                           setStockError('');
                         }}
-                        className="h-11 px-2.5 w-full rounded border border-[#DEDFD8] tabular-nums"
+                        className="h-11 px-2.5 w-full rounded border border-[#E3DAD0] tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-[12px] text-[#63635D] mb-1">Low at</label>
+                      <label className="block text-[12px] text-[#64564E] mb-1">Low at</label>
                       <input
                         type="number"
                         min={0}
@@ -976,16 +976,16 @@ export function MenuView({
                           setFormLowStockAt(e.target.value);
                           setStockError('');
                         }}
-                        className="h-11 px-2.5 w-full rounded border border-[#DEDFD8] tabular-nums"
+                        className="h-11 px-2.5 w-full rounded border border-[#E3DAD0] tabular-nums"
                       />
                     </div>
                   </div>
                 )}
-                {stockError && <p className="text-[12px] text-[#AD3030]">{stockError}</p>}
+                {stockError && <p className="text-[12px] text-[#A82D2D]">{stockError}</p>}
               </fieldset>
 
               <div>
-                <label className="font-medium text-[#282824] block mb-1">
+                <label className="font-medium text-[#211814] block mb-1">
                   Item Description
                 </label>
                 <textarea
@@ -993,22 +993,22 @@ export function MenuView({
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Ingredients, allergen warnings, or serving size..."
-                  className="p-2 w-full rounded border border-[#DEDFD8] text-[13px]"
+                  className="p-2 w-full rounded border border-[#E3DAD0] text-[13px]"
                 />
               </div>
 
               {/* Modifier Groups Assignment */}
               <div className="flex flex-col gap-1.5">
-                <label className="font-medium text-[#282824] block">
+                <label className="font-medium text-[#211814] block">
                   Assigned Modifier Groups
                 </label>
-                <div className="grid grid-cols-2 gap-2 p-2 rounded border border-[#DEDFD8] bg-[#F7F6F3] max-h-40 overflow-y-auto">
+                <div className="grid grid-cols-2 gap-2 p-2 rounded border border-[#E3DAD0] bg-[#F8F4EE] max-h-40 overflow-y-auto">
                   {modifierGroups.map((group) => {
                     const isChecked = formModifierGroupIds.includes(group.id);
                     return (
                       <label
                         key={group.id}
-                        className="flex items-center gap-2 text-[13px] cursor-pointer bg-white p-2 rounded border border-[#DEDFD8]"
+                        className="flex items-center gap-2 text-[13px] cursor-pointer bg-white p-2 rounded border border-[#E3DAD0]"
                       >
                         <input
                           type="checkbox"
@@ -1025,7 +1025,7 @@ export function MenuView({
                               ]);
                             }
                           }}
-                          className="text-[#3D580B] focus:ring-[#3D580B]"
+                          className="text-[#7A262E] focus:ring-[#7A262E]"
                         />
                         <span>{group.name}</span>
                       </label>
@@ -1040,24 +1040,24 @@ export function MenuView({
                   type="checkbox"
                   checked={formAvailable}
                   onChange={(e) => setFormAvailable(e.target.checked)}
-                  className="text-[#3D580B] focus:ring-[#3D580B]"
+                  className="text-[#7A262E] focus:ring-[#7A262E]"
                 />
-                <span className="font-medium text-[#282824]">
+                <span className="font-medium text-[#211814]">
                   Item is currently available in stock
                 </span>
               </label>
             </div>
 
-            <div className="pt-3 border-t border-[#DEDFD8] flex justify-end gap-2">
+            <div className="pt-3 border-t border-[#E3DAD0] flex justify-end gap-2">
               <button
                 onClick={() => setIsItemModalOpen(false)}
-                className="h-[40px] px-4 rounded border border-[#DEDFD8] text-[14px]"
+                className="h-[40px] px-4 rounded border border-[#E3DAD0] text-[14px]"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSaveItem}
-                className="h-[40px] px-5 rounded bg-[#3D580B] text-white text-[14px] font-semibold hover:bg-[#314609]"
+                className="h-[40px] px-5 rounded bg-[#7A262E] text-white text-[14px] font-semibold hover:bg-[#611D24]"
               >
                 Save item
               </button>
@@ -1070,16 +1070,16 @@ export function MenuView({
       {isGroupModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 overflow-y-auto">
           <div 
-            className="bg-white rounded-lg border border-[#DEDFD8] w-full max-w-md p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-lg border border-[#E3DAD0] w-full max-w-md p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
             style={{ boxShadow: '0 8px 24px rgba(35,30,20,0.14)' }}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#DEDFD8]">
-              <h3 className="font-semibold text-[17px] text-[#282824]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E3DAD0]">
+              <h3 className="font-semibold text-[17px] text-[#211814]">
                 {editingGroup ? `Edit ${editingGroup.name}` : 'New Modifier Group'}
               </h3>
               <button
                 onClick={() => setIsGroupModalOpen(false)}
-                className="text-[#63635D] hover:text-[#282824]"
+                className="text-[#64564E] hover:text-[#211814]"
               >
                 ✕
               </button>
@@ -1087,7 +1087,7 @@ export function MenuView({
 
             <div className="flex flex-col gap-3 text-[13px]">
               <div>
-                <label className="font-medium text-[#282824] block mb-1">
+                <label className="font-medium text-[#211814] block mb-1">
                   Group Name *
                 </label>
                 <input
@@ -1095,26 +1095,26 @@ export function MenuView({
                   value={groupName}
                   onChange={(e) => setGroupName(e.target.value)}
                   placeholder="e.g. Milk Options, Side Choice"
-                  className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[13px]"
+                  className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[13px]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Selection Type
                   </label>
                   <select
                     value={groupSelectionType}
                     onChange={(e) => setGroupSelectionType(e.target.value as any)}
-                    className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[13px] bg-white"
+                    className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[13px] bg-white"
                   >
                     <option value="single">Single Choice</option>
                     <option value="multiple">Multiple Choice</option>
                   </select>
                 </div>
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Min Required (0 = optional)
                   </label>
                   <input
@@ -1123,14 +1123,14 @@ export function MenuView({
                     max="5"
                     value={groupMinRequired}
                     onChange={(e) => setGroupMinRequired(parseInt(e.target.value) || 0)}
-                    className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[13px]"
+                    className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[13px]"
                   />
                 </div>
               </div>
 
               {groupSelectionType === 'multiple' && (
                 <div>
-                  <label className="font-medium text-[#282824] block mb-1">
+                  <label className="font-medium text-[#211814] block mb-1">
                     Max Allowed Selections
                   </label>
                   <input
@@ -1139,15 +1139,15 @@ export function MenuView({
                     max="10"
                     value={groupMaxAllowed}
                     onChange={(e) => setGroupMaxAllowed(parseInt(e.target.value) || 1)}
-                    className="h-[40px] px-3 w-full rounded border border-[#DEDFD8] text-[13px]"
+                    className="h-[40px] px-3 w-full rounded border border-[#E3DAD0] text-[13px]"
                   />
                 </div>
               )}
 
               {/* Options list editor */}
-              <div className="flex flex-col gap-2 pt-2 border-t border-[#DEDFD8]">
+              <div className="flex flex-col gap-2 pt-2 border-t border-[#E3DAD0]">
                 <div className="flex justify-between items-center">
-                  <span className="font-semibold text-[#282824]">Options</span>
+                  <span className="font-semibold text-[#211814]">Options</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -1160,7 +1160,7 @@ export function MenuView({
                         },
                       ])
                     }
-                    className="text-[#3D580B] text-[12px] font-bold hover:underline"
+                    className="text-[#7A262E] text-[12px] font-bold hover:underline"
                   >
                     + Add option
                   </button>
@@ -1177,10 +1177,10 @@ export function MenuView({
                         updated[i].name = e.target.value;
                         setGroupOptions(updated);
                       }}
-                      className="h-[36px] px-2.5 flex-1 rounded border border-[#DEDFD8] text-[13px]"
+                      className="h-[36px] px-2.5 flex-1 rounded border border-[#E3DAD0] text-[13px]"
                     />
                     <div className="relative w-24">
-                      <span className="absolute left-2 top-2 text-[#63635D] text-[12px]">
+                      <span className="absolute left-2 top-2 text-[#64564E] text-[12px]">
                         +$
                       </span>
                       <input
@@ -1194,7 +1194,7 @@ export function MenuView({
                           updated[i].priceDeltaCents = isNaN(val) ? 0 : val;
                           setGroupOptions(updated);
                         }}
-                        className="h-[36px] pl-6 pr-2 w-full rounded border border-[#DEDFD8] text-[13px] tabular-nums"
+                        className="h-[36px] pl-6 pr-2 w-full rounded border border-[#E3DAD0] text-[13px] tabular-nums"
                       />
                     </div>
                     {groupOptions.length > 1 && (
@@ -1203,7 +1203,7 @@ export function MenuView({
                         onClick={() =>
                           setGroupOptions(groupOptions.filter((_, idx) => idx !== i))
                         }
-                        className="p-1 text-[#AD3030]"
+                        className="p-1 text-[#A82D2D]"
                       >
                         ✕
                       </button>
@@ -1213,16 +1213,16 @@ export function MenuView({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#DEDFD8] flex justify-end gap-2">
+            <div className="pt-3 border-t border-[#E3DAD0] flex justify-end gap-2">
               <button
                 onClick={() => setIsGroupModalOpen(false)}
-                className="h-[40px] px-4 rounded border border-[#DEDFD8] text-[14px]"
+                className="h-[40px] px-4 rounded border border-[#E3DAD0] text-[14px]"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSaveModifierGroup}
-                className="h-[40px] px-5 rounded bg-[#3D580B] text-white text-[14px] font-semibold hover:bg-[#314609]"
+                className="h-[40px] px-5 rounded bg-[#7A262E] text-white text-[14px] font-semibold hover:bg-[#611D24]"
               >
                 Save group
               </button>
@@ -1237,15 +1237,15 @@ export function MenuView({
         titleId="photo-picker-title"
         maxWidthClass="max-w-[720px]"
       >
-        <div className="p-4 border-b border-[#DEDFD8] flex items-center justify-between">
-          <h2 id="photo-picker-title" className="font-serif font-semibold text-[20px] text-[#282824]">
+        <div className="p-4 border-b border-[#E3DAD0] flex items-center justify-between">
+          <h2 id="photo-picker-title" className="font-serif font-semibold text-[20px] text-[#211814]">
             Choose a photo from the library
           </h2>
           <button
             type="button"
             onClick={() => setIsPhotoPickerOpen(false)}
             aria-label="Close photo picker"
-            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#63635D] hover:bg-[#F7F6F3]"
+            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#64564E] hover:bg-[#F8F4EE]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -1265,8 +1265,8 @@ export function MenuView({
               }}
               className={`rounded-lg border p-1.5 text-left flex flex-col gap-1.5 ${
                 pickerImage === null
-                  ? 'border-[#3D580B] ring-[3px] ring-[#3D580B]'
-                  : 'border-[#DEDFD8] hover:border-[#3D580B]'
+                  ? 'border-[#7A262E] ring-[3px] ring-[#7A262E]'
+                  : 'border-[#E3DAD0] hover:border-[#7A262E]'
               }`}
             >
               <DishImage
@@ -1282,7 +1282,7 @@ export function MenuView({
                 rounded="rounded-[6px]"
                 className="w-full aspect-[3/2]"
               />
-              <span className="text-[12px] font-semibold text-[#282824] leading-tight">
+              <span className="text-[12px] font-semibold text-[#211814] leading-tight">
                 No photo (typeset tile)
               </span>
             </button>
@@ -1305,8 +1305,8 @@ export function MenuView({
                   }}
                   className={`rounded-lg border p-1.5 text-left flex flex-col gap-1.5 ${
                     selected
-                      ? 'border-[#3D580B] ring-[3px] ring-[#3D580B]'
-                      : 'border-[#DEDFD8] hover:border-[#3D580B]'
+                      ? 'border-[#7A262E] ring-[3px] ring-[#7A262E]'
+                      : 'border-[#E3DAD0] hover:border-[#7A262E]'
                   }`}
                 >
                   <DishImage
@@ -1322,11 +1322,11 @@ export function MenuView({
                     rounded="rounded-[6px]"
                     className="w-full aspect-[3/2]"
                   />
-                  <span className="text-[12px] font-medium text-[#282824] leading-tight line-clamp-2">
+                  <span className="text-[12px] font-medium text-[#211814] leading-tight line-clamp-2">
                     {sourceItem?.name || entry.file}
                   </span>
                   {usedBy && (
-                    <span className="text-[11px] text-[#63635D] leading-tight truncate">
+                    <span className="text-[11px] text-[#64564E] leading-tight truncate">
                       Also on: {usedBy.name}
                     </span>
                   )}
@@ -1336,11 +1336,11 @@ export function MenuView({
           </div>
         </div>
 
-        <div className="p-4 border-t border-[#DEDFD8] flex justify-end gap-2">
+        <div className="p-4 border-t border-[#E3DAD0] flex justify-end gap-2">
           <button
             type="button"
             onClick={() => setIsPhotoPickerOpen(false)}
-            className="h-11 px-4 rounded-lg border border-[#DEDFD8] bg-white text-[14px] font-semibold"
+            className="h-11 px-4 rounded-lg border border-[#E3DAD0] bg-white text-[14px] font-semibold"
           >
             Cancel
           </button>
@@ -1351,7 +1351,7 @@ export function MenuView({
               setFormImageAlt(pickerAlt);
               setIsPhotoPickerOpen(false);
             }}
-            className="h-11 px-5 rounded-lg bg-[#3D580B] text-white text-[14px] font-semibold hover:bg-[#314609]"
+            className="h-11 px-5 rounded-lg bg-[#7A262E] text-white text-[14px] font-semibold hover:bg-[#611D24]"
           >
             Use photo
           </button>

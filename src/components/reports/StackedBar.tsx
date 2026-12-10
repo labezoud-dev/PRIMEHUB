@@ -41,7 +41,7 @@ export function StackedBar({ segments, height = 36, title, desc }: StackedBarPro
         role="img"
         aria-labelledby={`${titleId} ${descId}`}
         viewBox={`0 0 ${width} ${height}`}
-        style={{ width: '100%', height: `${height}px`, display: 'block', fontFamily: "'Outfit', sans-serif" }}
+        style={{ width: '100%', height: `${height}px`, display: 'block', fontFamily: "'DM Sans', sans-serif" }}
       >
         <title id={titleId}>{title}</title>
         <desc id={descId}>{desc}</desc>

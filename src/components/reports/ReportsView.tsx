@@ -274,22 +274,22 @@ export function ReportsView({
   return (
     <div className="flex-1 flex flex-col p-4 lg:p-6 max-w-[1440px] w-full mx-auto overflow-y-auto">
       {/* Header */}
-      <div className="pb-4 border-b border-[#DEDFD8] flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <div className="pb-4 border-b border-[#E3DAD0] flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div>
           <h1
             id="view-title"
             tabIndex={-1}
-            className="font-serif font-semibold text-[24px] leading-tight text-[#282824] focus:outline-none"
+            className="font-serif font-semibold text-[24px] leading-tight text-[#211814] focus:outline-none"
           >
             Reports
           </h1>
-          <p className="mt-1 text-[13px] text-[#63635D]">
+          <p className="mt-1 text-[13px] text-[#64564E]">
             Sales, item mix and tenders from closed checks. Open checks are not counted until they close.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex flex-wrap rounded-lg border border-[#DEDFD8] bg-white p-0.5 gap-0.5">
+          <div className="inline-flex flex-wrap rounded-lg border border-[#E3DAD0] bg-white p-0.5 gap-0.5">
             {(
               [
                 { id: 'today', label: 'Today' },
@@ -306,8 +306,8 @@ export function ReportsView({
                 onClick={() => setRange(opt.id)}
                 className={`h-10 px-3 rounded-md text-[13px] font-semibold ${
                   range === opt.id
-                    ? 'bg-[#282824] text-white'
-                    : 'text-[#282824] hover:bg-[#F7F6F3]'
+                    ? 'bg-[#211814] text-white'
+                    : 'text-[#211814] hover:bg-[#F8F4EE]'
                 }`}
               >
                 {opt.label}
@@ -318,7 +318,7 @@ export function ReportsView({
           <button
             type="button"
             onClick={handleExportCSV}
-            className="h-11 px-3.5 rounded-lg border border-[#DEDFD8] bg-white text-[13px] font-semibold text-[#282824] hover:bg-[#F7F6F3] flex items-center gap-1.5"
+            className="h-11 px-3.5 rounded-lg border border-[#E3DAD0] bg-white text-[13px] font-semibold text-[#211814] hover:bg-[#F8F4EE] flex items-center gap-1.5"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -327,7 +327,7 @@ export function ReportsView({
           <button
             type="button"
             onClick={() => setZOpen(true)}
-            className="h-11 px-4 rounded-lg bg-[#3D580B] text-white text-[13px] font-semibold hover:bg-[#314609] flex items-center gap-1.5"
+            className="h-11 px-4 rounded-lg bg-[#7A262E] text-white text-[13px] font-semibold hover:bg-[#611D24] flex items-center gap-1.5"
           >
             <FileText className="w-4 h-4" />
             <span>Z-report</span>
@@ -337,7 +337,7 @@ export function ReportsView({
 
       {range === 'custom' && (
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <label className="text-[13px] font-semibold text-[#282824] flex items-center gap-2">
+          <label className="text-[13px] font-semibold text-[#211814] flex items-center gap-2">
             From
             <input
               type="date"
@@ -345,10 +345,10 @@ export function ReportsView({
               max={today}
               value={customFrom}
               onChange={(e) => setCustomFrom(e.target.value)}
-              className="h-11 px-3 rounded-[6px] border border-[#DEDFD8] bg-white text-[13px]"
+              className="h-11 px-3 rounded-[6px] border border-[#E3DAD0] bg-white text-[13px]"
             />
           </label>
-          <label className="text-[13px] font-semibold text-[#282824] flex items-center gap-2">
+          <label className="text-[13px] font-semibold text-[#211814] flex items-center gap-2">
             To
             <input
               type="date"
@@ -356,14 +356,14 @@ export function ReportsView({
               max={today}
               value={customTo}
               onChange={(e) => setCustomTo(e.target.value)}
-              className="h-11 px-3 rounded-[6px] border border-[#DEDFD8] bg-white text-[13px]"
+              className="h-11 px-3 rounded-[6px] border border-[#E3DAD0] bg-white text-[13px]"
             />
           </label>
-          {dateError && <p className="text-[12px] text-[#AD3030]">{dateError}</p>}
+          {dateError && <p className="text-[12px] text-[#A82D2D]">{dateError}</p>}
         </div>
       )}
 
-      <p className="mt-3 text-[13px] text-[#63635D]">
+      <p className="mt-3 text-[13px] text-[#64564E]">
         {formatDateShort(fromKey)} – {formatDateShort(toKey)} · {current.checks} closed checks · compared {prevLabel}
       </p>
 
@@ -377,10 +377,10 @@ export function ReportsView({
             ? k.delta.direction === 'up'
             : k.delta.direction === 'down';
           const deltaColor = isGood
-            ? 'text-[#256044]'
+            ? 'text-[#245C42]'
             : isBad
-            ? 'text-[#AD3030]'
-            : 'text-[#63635D]';
+            ? 'text-[#A82D2D]'
+            : 'text-[#64564E]';
           const DeltaIcon =
             k.delta.direction === 'up'
               ? TrendingUp
@@ -390,12 +390,12 @@ export function ReportsView({
           return (
             <div
               key={k.label}
-              className="bg-white border border-[#DEDFD8] rounded-[10px] p-4"
+              className="bg-white border border-[#E3DAD0] rounded-[10px] p-4"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#63635D]">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64564E]">
                 {k.label}
               </div>
-              <div className="mt-1 font-sans font-bold text-[22px] lg:text-[26px] leading-tight text-[#282824] tabular-nums">
+              <div className="mt-1 font-sans font-bold text-[22px] lg:text-[26px] leading-tight text-[#211814] tabular-nums">
                 {k.value}
               </div>
               <div className={`mt-1.5 flex items-center gap-1 text-[12px] font-semibold tabular-nums ${deltaColor}`}>
@@ -424,7 +424,7 @@ export function ReportsView({
           tableContent={
             <table className="w-full text-left border-collapse text-[13px]">
               <caption className="sr-only">Sales by hour</caption>
-              <thead className="bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+              <thead className="bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                 <tr>
                   <th scope="col" className="py-2 px-3">Hour</th>
                   <th scope="col" className="py-2 px-3 text-right">Checks</th>
@@ -433,7 +433,7 @@ export function ReportsView({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DEDFD8] tabular-nums">
+              <tbody className="divide-y divide-[#E3DAD0] tabular-nums">
                 {current.hourly.map((h) => (
                   <tr key={h.hour}>
                     <td className="py-2 px-3 font-medium">{formatHourLabel(h.hour)}</td>
@@ -471,7 +471,7 @@ export function ReportsView({
           footerContent={
             <div className="space-y-2 text-[13px] tabular-nums">
               <table className="w-full text-left border-collapse">
-                <thead className="border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+                <thead className="border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                   <tr>
                     <th className="py-1.5">Method</th>
                     <th className="py-1.5 text-right">Count</th>
@@ -479,10 +479,10 @@ export function ReportsView({
                     <th className="py-1.5 text-right">Share</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DEDFD8]">
+                <tbody className="divide-y divide-[#E3DAD0]">
                   <tr>
                     <td className="py-1.5 font-medium flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-sm bg-[#282824]" />
+                      <span className="w-2.5 h-2.5 rounded-sm bg-[#211814]" />
                       Card (demo)
                     </td>
                     <td className="py-1.5 text-right">{current.cardPaymentsCount}</td>
@@ -491,7 +491,7 @@ export function ReportsView({
                   </tr>
                   <tr>
                     <td className="py-1.5 font-medium flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-sm bg-[#3D580B]" />
+                      <span className="w-2.5 h-2.5 rounded-sm bg-[#7A262E]" />
                       Cash
                     </td>
                     <td className="py-1.5 text-right">{current.cashPaymentsCount}</td>
@@ -500,7 +500,7 @@ export function ReportsView({
                   </tr>
                   {current.cardTipsCents > 0 && (
                     <tr>
-                      <td className="py-1.5 font-medium text-[#63635D]">Tips (card)</td>
+                      <td className="py-1.5 font-medium text-[#64564E]">Tips (card)</td>
                       <td className="py-1.5 text-right">—</td>
                       <td className="py-1.5 text-right font-semibold">{formatCents(current.cardTipsCents)}</td>
                       <td className="py-1.5 text-right">—</td>
@@ -508,7 +508,7 @@ export function ReportsView({
                   )}
                 </tbody>
               </table>
-              <div className="text-[12px] text-[#63635D] pt-1">
+              <div className="text-[12px] text-[#64564E] pt-1">
                 Refunds: {current.refundsCount} · −{formatCents(current.refundsCents)}
               </div>
             </div>
@@ -516,7 +516,7 @@ export function ReportsView({
           tableContent={
             <table className="w-full text-left border-collapse text-[13px] tabular-nums">
               <caption className="sr-only">Tenders summary</caption>
-              <thead className="bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+              <thead className="bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                 <tr>
                   <th scope="col" className="py-2 px-3">Method</th>
                   <th scope="col" className="py-2 px-3 text-right">Payments</th>
@@ -524,7 +524,7 @@ export function ReportsView({
                   <th scope="col" className="py-2 px-3 text-right">Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DEDFD8]">
+              <tbody className="divide-y divide-[#E3DAD0]">
                 <tr>
                   <td className="py-2 px-3 font-medium">Card (demo)</td>
                   <td className="py-2 px-3 text-right">{current.cardPaymentsCount}</td>
@@ -546,8 +546,8 @@ export function ReportsView({
             title="Tenders split"
             desc={`Card ${cardPct}% and Cash ${cashPct}%.`}
             segments={[
-              { label: 'Card', value: current.cardPaymentsCents, percent: cardPct, color: '#282824' },
-              { label: 'Cash', value: current.cashPaymentsCents, percent: cashPct, color: '#3D580B' },
+              { label: 'Card', value: current.cardPaymentsCents, percent: cardPct, color: '#211814' },
+              { label: 'Cash', value: current.cashPaymentsCents, percent: cashPct, color: '#7A262E' },
             ]}
           />
         </ChartCard>
@@ -563,13 +563,13 @@ export function ReportsView({
           }
           isEmpty={current.checks === 0}
           headerExtra={
-            <div className="inline-flex rounded-lg border border-[#DEDFD8] bg-white p-0.5">
+            <div className="inline-flex rounded-lg border border-[#E3DAD0] bg-white p-0.5">
               <button
                 type="button"
                 aria-pressed={topMetric === 'qty'}
                 onClick={() => setTopMetric('qty')}
                 className={`h-9 px-2.5 rounded-md text-[12px] font-semibold ${
-                  topMetric === 'qty' ? 'bg-[#282824] text-white' : 'text-[#282824]'
+                  topMetric === 'qty' ? 'bg-[#211814] text-white' : 'text-[#211814]'
                 }`}
               >
                 By quantity
@@ -579,7 +579,7 @@ export function ReportsView({
                 aria-pressed={topMetric === 'rev'}
                 onClick={() => setTopMetric('rev')}
                 className={`h-9 px-2.5 rounded-md text-[12px] font-semibold ${
-                  topMetric === 'rev' ? 'bg-[#282824] text-white' : 'text-[#282824]'
+                  topMetric === 'rev' ? 'bg-[#211814] text-white' : 'text-[#211814]'
                 }`}
               >
                 By revenue
@@ -589,14 +589,14 @@ export function ReportsView({
           tableContent={
             <table className="w-full text-left border-collapse text-[13px] tabular-nums">
               <caption className="sr-only">Top selling items</caption>
-              <thead className="bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+              <thead className="bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                 <tr>
                   <th scope="col" className="py-2 px-3">Item</th>
                   <th scope="col" className="py-2 px-3 text-right">Sold</th>
                   <th scope="col" className="py-2 px-3 text-right">Net revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DEDFD8]">
+              <tbody className="divide-y divide-[#E3DAD0]">
                 {topSellers.map((it) => (
                   <tr key={it.menuItemId}>
                     <td className="py-2 px-3 font-medium">{it.name}</td>
@@ -627,7 +627,7 @@ export function ReportsView({
           isEmpty={current.checks === 0}
           footerContent={
             <table className="w-full text-left border-collapse text-[13px] tabular-nums">
-              <thead className="border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+              <thead className="border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                 <tr>
                   <th className="py-1.5">Category</th>
                   <th className="py-1.5 text-right">Items</th>
@@ -635,13 +635,13 @@ export function ReportsView({
                   <th className="py-1.5 text-right">Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DEDFD8]">
+              <tbody className="divide-y divide-[#E3DAD0]">
                 {current.categoryMix.map((c) => (
                   <tr key={c.categoryId}>
                     <td className="py-1.5 font-medium flex items-center gap-2">
                       <span
                         className="w-3 h-3 rounded-sm shrink-0"
-                        style={{ backgroundColor: CATEGORY_COLORS[c.categoryId] || '#3D580B' }}
+                        style={{ backgroundColor: CATEGORY_COLORS[c.categoryId] || '#7A262E' }}
                       />
                       <span>{c.categoryName}</span>
                     </td>
@@ -656,7 +656,7 @@ export function ReportsView({
           tableContent={
             <table className="w-full text-left border-collapse text-[13px] tabular-nums">
               <caption className="sr-only">Category mix</caption>
-              <thead className="bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+              <thead className="bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                 <tr>
                   <th scope="col" className="py-2 px-3">Category</th>
                   <th scope="col" className="py-2 px-3 text-right">Items sold</th>
@@ -664,7 +664,7 @@ export function ReportsView({
                   <th scope="col" className="py-2 px-3 text-right">Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DEDFD8]">
+              <tbody className="divide-y divide-[#E3DAD0]">
                 {current.categoryMix.map((c) => (
                   <tr key={c.categoryId}>
                     <td className="py-2 px-3 font-medium">{c.categoryName}</td>
@@ -685,7 +685,7 @@ export function ReportsView({
               label: c.categoryName,
               value: c.netCents,
               percent: c.sharePercent,
-              color: CATEGORY_COLORS[c.categoryId] || '#3D580B',
+              color: CATEGORY_COLORS[c.categoryId] || '#7A262E',
             }))}
           />
         </ChartCard>
@@ -700,14 +700,14 @@ export function ReportsView({
             tableContent={
               <table className="w-full text-left border-collapse text-[13px] tabular-nums">
                 <caption className="sr-only">Daily net sales</caption>
-                <thead className="bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+                <thead className="bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                   <tr>
                     <th scope="col" className="py-2 px-3">Date</th>
                     <th scope="col" className="py-2 px-3 text-right">Checks</th>
                     <th scope="col" className="py-2 px-3 text-right">Net sales</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DEDFD8]">
+                <tbody className="divide-y divide-[#E3DAD0]">
                   {current.dailyNet.map((d) => (
                     <tr key={d.dateKey}>
                       <td className="py-2 px-3 font-medium">{d.dateLabel}</td>
@@ -733,19 +733,19 @@ export function ReportsView({
         )}
 
         {/* Discounts, comps & voids (12 cols) */}
-        <section className="lg:col-span-12 bg-white border border-[#DEDFD8] rounded-[12px] p-5 space-y-4">
+        <section className="lg:col-span-12 bg-white border border-[#E3DAD0] rounded-[12px] p-5 space-y-4">
           <div>
-            <h2 className="font-sans font-semibold text-[17px] text-[#282824]">
+            <h2 className="font-sans font-semibold text-[17px] text-[#211814]">
               Discounts, comps & voids
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#63635D]">
+            <p className="mt-0.5 text-[13px] text-[#64564E]">
               Reductions from gross sales and items voided after firing.
             </p>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[13px] tabular-nums min-w-[540px]">
-              <thead className="bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] text-[#63635D]">
+              <thead className="bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] text-[#64564E]">
                 <tr>
                   <th className="py-2.5 px-3">Type</th>
                   <th className="py-2.5 px-3 text-right">Count</th>
@@ -754,7 +754,7 @@ export function ReportsView({
                   <th className="py-2.5 px-3 w-[140px]">Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DEDFD8]">
+              <tbody className="divide-y divide-[#E3DAD0]">
                 {discountRows.map((row) => {
                   const pct =
                     current.grossCents > 0
@@ -766,16 +766,16 @@ export function ReportsView({
                       : 0;
                   return (
                     <tr key={row.label}>
-                      <td className="py-2.5 px-3 font-medium text-[#282824]">{row.label}</td>
+                      <td className="py-2.5 px-3 font-medium text-[#211814]">{row.label}</td>
                       <td className="py-2.5 px-3 text-right">{row.count}</td>
-                      <td className={`py-2.5 px-3 text-right font-semibold ${row.isDanger ? 'text-[#AD3030]' : 'text-[#282824]'}`}>
+                      <td className={`py-2.5 px-3 text-right font-semibold ${row.isDanger ? 'text-[#A82D2D]' : 'text-[#211814]'}`}>
                         {formatCents(row.amount)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-[#63635D]">{pct}%</td>
+                      <td className="py-2.5 px-3 text-right text-[#64564E]">{pct}%</td>
                       <td className="py-2.5 px-3">
-                        <div className="w-[120px] h-2 rounded bg-[#F7F6F3] overflow-hidden">
+                        <div className="w-[120px] h-2 rounded bg-[#F8F4EE] overflow-hidden">
                           <div
-                            className={`h-full rounded ${row.isDanger ? 'bg-[#AD3030]' : 'bg-[#3D580B]'}`}
+                            className={`h-full rounded ${row.isDanger ? 'bg-[#A82D2D]' : 'bg-[#7A262E]'}`}
                             style={{ width: `${barW}%` }}
                           />
                         </div>
@@ -788,20 +788,20 @@ export function ReportsView({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
-            <div className="border border-[#DEDFD8] rounded-lg overflow-hidden">
-              <div className="px-3 py-2 bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] font-semibold text-[#63635D]">
+            <div className="border border-[#E3DAD0] rounded-lg overflow-hidden">
+              <div className="px-3 py-2 bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] font-semibold text-[#64564E]">
                 Comp reasons
               </div>
               {current.compReasons.length === 0 ? (
-                <p className="p-3 text-[13px] text-[#63635D]">No comps in this range.</p>
+                <p className="p-3 text-[13px] text-[#64564E]">No comps in this range.</p>
               ) : (
                 <table className="w-full text-left border-collapse text-[13px] tabular-nums">
-                  <tbody className="divide-y divide-[#DEDFD8]">
+                  <tbody className="divide-y divide-[#E3DAD0]">
                     {current.compReasons.map((r) => (
                       <tr key={r.reason}>
                         <td className="py-2 px-3 font-medium">{r.reason}</td>
-                        <td className="py-2 px-3 text-right text-[#63635D]">{r.count}</td>
-                        <td className="py-2 px-3 text-right font-semibold text-[#AD3030]">
+                        <td className="py-2 px-3 text-right text-[#64564E]">{r.count}</td>
+                        <td className="py-2 px-3 text-right font-semibold text-[#A82D2D]">
                           {formatCents(r.amountCents)}
                         </td>
                       </tr>
@@ -811,20 +811,20 @@ export function ReportsView({
               )}
             </div>
 
-            <div className="border border-[#DEDFD8] rounded-lg overflow-hidden">
-              <div className="px-3 py-2 bg-[#F7F6F3] border-b border-[#DEDFD8] text-[12px] font-semibold text-[#63635D]">
+            <div className="border border-[#E3DAD0] rounded-lg overflow-hidden">
+              <div className="px-3 py-2 bg-[#F8F4EE] border-b border-[#E3DAD0] text-[12px] font-semibold text-[#64564E]">
                 Void reasons
               </div>
               {current.voidReasons.length === 0 ? (
-                <p className="p-3 text-[13px] text-[#63635D]">No voids in this range.</p>
+                <p className="p-3 text-[13px] text-[#64564E]">No voids in this range.</p>
               ) : (
                 <table className="w-full text-left border-collapse text-[13px] tabular-nums">
-                  <tbody className="divide-y divide-[#DEDFD8]">
+                  <tbody className="divide-y divide-[#E3DAD0]">
                     {current.voidReasons.map((r) => (
                       <tr key={r.reason}>
                         <td className="py-2 px-3 font-medium">{r.reason}</td>
-                        <td className="py-2 px-3 text-right text-[#63635D]">{r.count}</td>
-                        <td className="py-2 px-3 text-right font-semibold text-[#AD3030]">
+                        <td className="py-2 px-3 text-right text-[#64564E]">{r.count}</td>
+                        <td className="py-2 px-3 text-right font-semibold text-[#A82D2D]">
                           {formatCents(r.amountCents)}
                         </td>
                       </tr>

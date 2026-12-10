@@ -36,7 +36,7 @@ export function HBarChart({ rows, title, desc }: HBarChartProps) {
         role="img"
         aria-labelledby={`${titleId} ${descId}`}
         viewBox={`0 0 ${width} ${height}`}
-        style={{ width: '100%', height: `${height}px`, display: 'block', fontFamily: "'Outfit', sans-serif" }}
+        style={{ width: '100%', height: `${height}px`, display: 'block', fontFamily: "'DM Sans', sans-serif" }}
       >
         <title id={titleId}>{title}</title>
         <desc id={descId}>{desc}</desc>
@@ -52,7 +52,7 @@ export function HBarChart({ rows, title, desc }: HBarChartProps) {
               <text
                 x={0}
                 y={y + rowH / 2 + 4}
-                fill="#282824"
+                fill="#211814"
                 fontSize={12}
                 fontWeight={500}
               >
@@ -64,7 +64,7 @@ export function HBarChart({ rows, title, desc }: HBarChartProps) {
                 width={barMaxW}
                 height={rowH - 8}
                 rx={4}
-                fill="#F7F6F3"
+                fill="#F8F4EE"
               />
               <motion.rect
                 x={labelW + 8}
@@ -72,7 +72,7 @@ export function HBarChart({ rows, title, desc }: HBarChartProps) {
                 width={Math.max(4, w)}
                 height={rowH - 8}
                 rx={4}
-                fill="#3D580B"
+                fill="#7A262E"
                 initial={shouldReduceMotion ? false : { scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, amount: 0.1 }}
@@ -86,7 +86,7 @@ export function HBarChart({ rows, title, desc }: HBarChartProps) {
               <text
                 x={labelW + 8 + barMaxW + 8}
                 y={y + rowH / 2 + 4}
-                fill="#282824"
+                fill="#211814"
                 fontSize={12}
                 fontWeight={600}
               >

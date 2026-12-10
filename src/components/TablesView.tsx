@@ -182,25 +182,25 @@ export function TablesView({
   return (
     <div className="flex-1 flex flex-col p-4 lg:p-6 max-w-[1440px] w-full mx-auto overflow-y-auto">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-[#DEDFD8]">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-[#E3DAD0]">
         <div>
-          <h1 className="text-[24px] font-semibold text-[#282824] leading-tight">
+          <h1 className="text-[24px] font-semibold text-[#211814] leading-tight">
             Tables & Floor Plan
           </h1>
-          <p className="text-[13px] text-[#63635D] mt-0.5">
+          <p className="text-[13px] text-[#64564E] mt-0.5">
             Real-time table occupancy, seating, and turn-over state
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           {/* Area Filter */}
-          <div className="inline-flex rounded-md border border-[#DEDFD8] bg-white p-0.5">
+          <div className="inline-flex rounded-md border border-[#E3DAD0] bg-white p-0.5">
             <button
               onClick={() => setAreaFilter('all')}
               className={`px-3 py-1 text-[12px] font-semibold rounded ${
                 areaFilter === 'all'
-                  ? 'bg-[#282824] text-white'
-                  : 'text-[#63635D] hover:text-[#282824]'
+                  ? 'bg-[#211814] text-white'
+                  : 'text-[#64564E] hover:text-[#211814]'
               }`}
             >
               All areas
@@ -209,8 +209,8 @@ export function TablesView({
               onClick={() => setAreaFilter('Dining room')}
               className={`px-3 py-1 text-[12px] font-semibold rounded ${
                 areaFilter === 'Dining room'
-                  ? 'bg-[#282824] text-white'
-                  : 'text-[#63635D] hover:text-[#282824]'
+                  ? 'bg-[#211814] text-white'
+                  : 'text-[#64564E] hover:text-[#211814]'
               }`}
             >
               Dining room
@@ -219,8 +219,8 @@ export function TablesView({
               onClick={() => setAreaFilter('Patio')}
               className={`px-3 py-1 text-[12px] font-semibold rounded ${
                 areaFilter === 'Patio'
-                  ? 'bg-[#282824] text-white'
-                  : 'text-[#63635D] hover:text-[#282824]'
+                  ? 'bg-[#211814] text-white'
+                  : 'text-[#64564E] hover:text-[#211814]'
               }`}
             >
               Patio
@@ -228,11 +228,11 @@ export function TablesView({
           </div>
 
           {/* View mode toggle */}
-          <div className="inline-flex rounded-md border border-[#DEDFD8] bg-white p-0.5">
+          <div className="inline-flex rounded-md border border-[#E3DAD0] bg-white p-0.5">
             <button
               onClick={() => setViewMode('plan')}
               className={`p-1.5 rounded ${
-                viewMode === 'plan' ? 'bg-[#F7F6F3] text-[#3D580B]' : 'text-[#63635D]'
+                viewMode === 'plan' ? 'bg-[#F8F4EE] text-[#7A262E]' : 'text-[#64564E]'
               }`}
               title="Floor Plan View"
               aria-label="Floor plan view"
@@ -242,7 +242,7 @@ export function TablesView({
             <button
               onClick={() => setViewMode('list')}
               className={`p-1.5 rounded ${
-                viewMode === 'list' ? 'bg-[#F7F6F3] text-[#3D580B]' : 'text-[#63635D]'
+                viewMode === 'list' ? 'bg-[#F8F4EE] text-[#7A262E]' : 'text-[#64564E]'
               }`}
               title="List View"
               aria-label="List view"
@@ -255,47 +255,47 @@ export function TablesView({
 
       {/* Active Summary Strip Across the Top */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 my-4">
-        <div className="p-3 rounded-lg border border-[#DEDFD8] bg-white flex flex-col">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#63635D]">
+        <div className="p-3 rounded-lg border border-[#E3DAD0] bg-white flex flex-col">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64564E]">
             Total Tables
           </span>
-          <span className="text-[20px] font-bold tabular-nums text-[#282824]">
+          <span className="text-[20px] font-bold tabular-nums text-[#211814]">
             {summary.total}
           </span>
         </div>
 
-        <div className="p-3 rounded-lg border border-[#DEDFD8] bg-white flex flex-col">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#256044]">
+        <div className="p-3 rounded-lg border border-[#E3DAD0] bg-white flex flex-col">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#245C42]">
             Available
           </span>
-          <span className="text-[20px] font-bold tabular-nums text-[#256044]">
+          <span className="text-[20px] font-bold tabular-nums text-[#245C42]">
             {summary.available}
           </span>
         </div>
 
-        <div className="p-3 rounded-lg border border-[#DEDFD8] bg-white flex flex-col">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#3D580B]">
+        <div className="p-3 rounded-lg border border-[#E3DAD0] bg-white flex flex-col">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7A262E]">
             Seated
           </span>
-          <span className="text-[20px] font-bold tabular-nums text-[#3D580B]">
+          <span className="text-[20px] font-bold tabular-nums text-[#7A262E]">
             {summary.seated}
           </span>
         </div>
 
-        <div className="p-3 rounded-lg border border-[#DEDFD8] bg-white flex flex-col">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#825400]">
+        <div className="p-3 rounded-lg border border-[#E3DAD0] bg-white flex flex-col">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A5600]">
             Needs Cleaning
           </span>
-          <span className="text-[20px] font-bold tabular-nums text-[#825400]">
+          <span className="text-[20px] font-bold tabular-nums text-[#8A5600]">
             {summary.needsCleaning}
           </span>
         </div>
 
-        <div className="p-3 rounded-lg border border-[#DEDFD8] bg-white flex flex-col col-span-2 sm:col-span-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#63635D]">
+        <div className="p-3 rounded-lg border border-[#E3DAD0] bg-white flex flex-col col-span-2 sm:col-span-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64564E]">
             Seated Guests
           </span>
-          <span className="text-[20px] font-bold tabular-nums text-[#282824]">
+          <span className="text-[20px] font-bold tabular-nums text-[#211814]">
             {summary.seatedGuests}
           </span>
         </div>
@@ -313,8 +313,8 @@ export function TablesView({
 
               return (
                 <div key={areaName} className="flex flex-col gap-3">
-                  <div className="flex items-center gap-2 pb-1 border-b border-[#DEDFD8]">
-                    <h2 className="text-[16px] font-bold text-[#282824]">
+                  <div className="flex items-center gap-2 pb-1 border-b border-[#E3DAD0]">
+                    <h2 className="text-[16px] font-bold text-[#211814]">
                       {areaName} ({areaTables.length} tables)
                     </h2>
                   </div>
@@ -331,20 +331,20 @@ export function TablesView({
                           key={table.id}
                           className={`p-4 rounded-xl border flex flex-col justify-between transition-all ${
                             isSeated
-                              ? 'bg-[#FFFFFF] border-[#3D580B] shadow-sm'
+                              ? 'bg-[#FFFFFF] border-[#7A262E] shadow-sm'
                               : isCleaning
-                              ? 'bg-[#FFF2D1]/40 border-[#825400]/40'
-                              : 'bg-[#FFFFFF] border-[#DEDFD8] hover:border-[#63635D]'
+                              ? 'bg-[#FDF0D5]/40 border-[#8A5600]/40'
+                              : 'bg-[#FFFFFF] border-[#E3DAD0] hover:border-[#64564E]'
                           }`}
                         >
                           <div>
                             {/* Card Top: Number, shape/cap badge, Status */}
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <span className="text-[20px] font-bold text-[#282824]">
+                                <span className="text-[20px] font-bold text-[#211814]">
                                   Table {table.number}
                                 </span>
-                                <div className="flex items-center gap-1.5 text-[12px] text-[#63635D] mt-0.5">
+                                <div className="flex items-center gap-1.5 text-[12px] text-[#64564E] mt-0.5">
                                   <Users className="w-3.5 h-3.5" />
                                   <span>
                                     {table.capacity}-top ({table.shape})
@@ -355,17 +355,17 @@ export function TablesView({
                               {/* Status Badge */}
                               <div>
                                 {isAvailable && (
-                                  <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EAF5EE] text-[#256044] border border-[#256044]/20">
+                                  <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E9F4EE] text-[#245C42] border border-[#245C42]/20">
                                     Available
                                   </span>
                                 )}
                                 {isSeated && (
-                                  <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EDF3E4] text-[#3D580B] border border-[#3D580B]/30">
+                                  <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F7ECEE] text-[#7A262E] border border-[#7A262E]/30">
                                     Seated
                                   </span>
                                 )}
                                 {isCleaning && (
-                                  <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFF2D1] text-[#825400] border border-[#825400]/40">
+                                  <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FDF0D5] text-[#8A5600] border border-[#8A5600]/40">
                                     Needs clean
                                   </span>
                                 )}
@@ -374,23 +374,23 @@ export function TablesView({
 
                             {/* Active Order Summary (if seated) */}
                             {isSeated && activeOrder && (
-                              <div className="mt-3 p-2.5 rounded-lg bg-[#F7F6F3] border border-[#DEDFD8] text-[12px] flex flex-col gap-1">
+                              <div className="mt-3 p-2.5 rounded-lg bg-[#F8F4EE] border border-[#E3DAD0] text-[12px] flex flex-col gap-1">
                                 <div className="flex justify-between items-center">
-                                  <span className="font-bold text-[#282824]">
+                                  <span className="font-bold text-[#211814]">
                                     {activeOrder.orderNumber}
                                   </span>
-                                  <span className="font-semibold text-[#3D580B] tabular-nums">
+                                  <span className="font-semibold text-[#7A262E] tabular-nums">
                                     {formatCents(activeOrder.totalDueCents)}
                                   </span>
                                 </div>
-                                <div className="flex justify-between text-[#63635D]">
+                                <div className="flex justify-between text-[#64564E]">
                                   <span>
                                     {table.currentGuestCount || activeOrder.guestCount} guests
                                   </span>
                                   <span>{activeOrder.serviceStatus}</span>
                                 </div>
                                 {table.seatedAt && (
-                                  <div className="text-[11px] text-[#63635D] flex items-center gap-1 pt-0.5">
+                                  <div className="text-[11px] text-[#64564E] flex items-center gap-1 pt-0.5">
                                     <Clock className="w-3 h-3" />
                                     <span>Seated at {formatTime(table.seatedAt)}</span>
                                   </div>
@@ -415,7 +415,7 @@ export function TablesView({
                               return (
                                 <div
                                   className={`mt-2 flex items-center gap-1.5 text-[12px] font-medium ${
-                                    nextRes.status === 'arrived' ? 'text-[#825400]' : 'text-[#63635D]'
+                                    nextRes.status === 'arrived' ? 'text-[#8A5600]' : 'text-[#64564E]'
                                   }`}
                                 >
                                   <CalendarClock className="w-3 h-3 shrink-0" />
@@ -429,18 +429,18 @@ export function TablesView({
                             })()}
 
                             {isCleaning && (
-                              <div className="mt-3 p-2 rounded bg-[#FFF2D1] border border-[#825400]/20 text-[12px] text-[#825400]">
+                              <div className="mt-3 p-2 rounded bg-[#FDF0D5] border border-[#8A5600]/20 text-[12px] text-[#8A5600]">
                                 Table closed. Waiting to be bussed and sanitized.
                               </div>
                             )}
                           </div>
 
                           {/* Direct Actions on Card */}
-                          <div className="pt-4 border-t border-[#DEDFD8] flex items-center gap-2 mt-4">
+                          <div className="pt-4 border-t border-[#E3DAD0] flex items-center gap-2 mt-4">
                             {isAvailable && (
                               <button
                                 onClick={() => setSeatingTable(table)}
-                                className="h-[44px] w-full rounded-md bg-[#282824] text-white text-[13px] font-semibold hover:bg-black transition-colors flex items-center justify-center gap-1.5"
+                                className="h-[44px] w-full rounded-md bg-[#211814] text-white text-[13px] font-semibold hover:bg-black transition-colors flex items-center justify-center gap-1.5"
                               >
                                 <PlusCircle className="w-4 h-4" />
                                 Seat guests
@@ -452,7 +452,7 @@ export function TablesView({
                                 {activeOrder ? (
                                   <button
                                     onClick={() => onOpenOrderInRegister(activeOrder)}
-                                    className="h-[38px] flex-1 rounded-md bg-[#3D580B] text-white text-[13px] font-semibold hover:bg-[#314609] transition-colors flex items-center justify-center gap-1"
+                                    className="h-[38px] flex-1 rounded-md bg-[#7A262E] text-white text-[13px] font-semibold hover:bg-[#611D24] transition-colors flex items-center justify-center gap-1"
                                     title="Open active order directly in Register"
                                   >
                                     <ExternalLink className="w-3.5 h-3.5" />
@@ -468,7 +468,7 @@ export function TablesView({
                                         customerName: null,
                                       })
                                     }
-                                    className="h-[38px] flex-1 rounded-md bg-[#3D580B] text-white text-[13px] font-semibold hover:bg-[#314609]"
+                                    className="h-[38px] flex-1 rounded-md bg-[#7A262E] text-white text-[13px] font-semibold hover:bg-[#611D24]"
                                   >
                                     Start draft
                                   </button>
@@ -476,7 +476,7 @@ export function TablesView({
 
                                 <button
                                   onClick={() => handleOpenTransferModal(table)}
-                                  className="h-[38px] px-2.5 rounded-md border border-[#DEDFD8] bg-white text-[12px] font-medium text-[#282824] hover:bg-[#F7F6F3]"
+                                  className="h-[38px] px-2.5 rounded-md border border-[#E3DAD0] bg-white text-[12px] font-medium text-[#211814] hover:bg-[#F8F4EE]"
                                   title="Transfer order to another table"
                                 >
                                   <ArrowRightLeft className="w-3.5 h-3.5" />
@@ -487,7 +487,7 @@ export function TablesView({
                             {isCleaning && (
                               <button
                                 onClick={() => handleMarkClean(table)}
-                                className="h-[38px] w-full rounded-md bg-[#256044] text-white text-[13px] font-semibold hover:bg-[#1f5039] transition-colors flex items-center justify-center gap-1.5"
+                                className="h-[38px] w-full rounded-md bg-[#245C42] text-white text-[13px] font-semibold hover:bg-[#1f5039] transition-colors flex items-center justify-center gap-1.5"
                               >
                                 <Sparkles className="w-4 h-4" />
                                 Mark clean
@@ -504,10 +504,10 @@ export function TablesView({
         </div>
       ) : (
         /* List View */
-        <div className="bg-white rounded-lg border border-[#DEDFD8] overflow-hidden">
+        <div className="bg-white rounded-lg border border-[#E3DAD0] overflow-hidden">
           <table className="w-full text-left text-[14px] border-collapse">
             <thead>
-              <tr className="border-b border-[#DEDFD8] bg-[#F7F6F3] text-[12px] font-semibold text-[#63635D] uppercase tracking-wider">
+              <tr className="border-b border-[#E3DAD0] bg-[#F8F4EE] text-[12px] font-semibold text-[#64564E] uppercase tracking-wider">
                 <th className="p-3.5">Table</th>
                 <th className="p-3.5">Area</th>
                 <th className="p-3.5">Capacity</th>
@@ -518,28 +518,28 @@ export function TablesView({
                 <th className="p-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DEDFD8]">
+            <tbody className="divide-y divide-[#E3DAD0]">
               {filteredTables.map((table) => {
                 const activeOrder = tableOrderMap.get(table.number);
                 return (
-                  <tr key={table.id} className="hover:bg-[#F7F6F3] h-[52px]">
-                    <td className="p-3.5 font-bold text-[#282824]">Table {table.number}</td>
-                    <td className="p-3.5 text-[#63635D]">{table.area}</td>
+                  <tr key={table.id} className="hover:bg-[#F8F4EE] h-[52px]">
+                    <td className="p-3.5 font-bold text-[#211814]">Table {table.number}</td>
+                    <td className="p-3.5 text-[#64564E]">{table.area}</td>
                     <td className="p-3.5 tabular-nums">{table.capacity} guests</td>
-                    <td className="p-3.5 capitalize text-[#63635D]">{table.shape}</td>
+                    <td className="p-3.5 capitalize text-[#64564E]">{table.shape}</td>
                     <td className="p-3.5">
                       {table.status === 'available' && (
-                        <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EAF5EE] text-[#256044]">
+                        <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E9F4EE] text-[#245C42]">
                           Available
                         </span>
                       )}
                       {table.status === 'seated' && (
-                        <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EDF3E4] text-[#3D580B]">
+                        <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F7ECEE] text-[#7A262E]">
                           Seated
                         </span>
                       )}
                       {table.status === 'needs_cleaning' && (
-                        <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFF2D1] text-[#825400]">
+                        <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FDF0D5] text-[#8A5600]">
                           Needs clean
                         </span>
                       )}
@@ -547,14 +547,14 @@ export function TablesView({
                     <td className="p-3.5 tabular-nums">
                       {table.status === 'seated' ? table.currentGuestCount || '-' : '-'}
                     </td>
-                    <td className="p-3.5 font-semibold text-[#282824]">
+                    <td className="p-3.5 font-semibold text-[#211814]">
                       {activeOrder ? activeOrder.orderNumber : '-'}
                     </td>
                     <td className="p-3.5 text-right">
                       {table.status === 'available' && (
                         <button
                           onClick={() => setSeatingTable(table)}
-                          className="h-[44px] px-3 rounded bg-[#282824] text-white text-[12px] font-semibold hover:bg-black"
+                          className="h-[44px] px-3 rounded bg-[#211814] text-white text-[12px] font-semibold hover:bg-black"
                         >
                           Seat guests
                         </button>
@@ -562,7 +562,7 @@ export function TablesView({
                       {table.status === 'seated' && activeOrder && (
                         <button
                           onClick={() => onOpenOrderInRegister(activeOrder)}
-                          className="h-[32px] px-3 rounded bg-[#3D580B] text-white text-[12px] font-semibold hover:bg-[#314609]"
+                          className="h-[32px] px-3 rounded bg-[#7A262E] text-white text-[12px] font-semibold hover:bg-[#611D24]"
                         >
                           View order
                         </button>
@@ -570,7 +570,7 @@ export function TablesView({
                       {table.status === 'needs_cleaning' && (
                         <button
                           onClick={() => handleMarkClean(table)}
-                          className="h-[32px] px-3 rounded bg-[#256044] text-white text-[12px] font-semibold hover:bg-[#1f5039]"
+                          className="h-[32px] px-3 rounded bg-[#245C42] text-white text-[12px] font-semibold hover:bg-[#1f5039]"
                         >
                           Mark clean
                         </button>
@@ -608,33 +608,33 @@ export function TablesView({
       {transferringTable && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
           <div 
-            className="bg-white rounded-lg border border-[#DEDFD8] w-full max-w-sm p-6 flex flex-col gap-4"
+            className="bg-white rounded-lg border border-[#E3DAD0] w-full max-w-sm p-6 flex flex-col gap-4"
             style={{ boxShadow: '0 8px 24px rgba(35,30,20,0.14)' }}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#DEDFD8]">
-              <h3 className="font-semibold text-[17px] text-[#282824]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E3DAD0]">
+              <h3 className="font-semibold text-[17px] text-[#211814]">
                 Transfer Table {transferringTable.number}
               </h3>
               <button
                 onClick={() => setTransferringTable(null)}
-                className="text-[#63635D] hover:text-[#282824]"
+                className="text-[#64564E] hover:text-[#211814]"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-[13px] text-[#63635D]">
+            <p className="text-[13px] text-[#64564E]">
               Choose an available destination table to transfer the active ticket and guests.
             </p>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[13px] font-medium text-[#282824]">
+              <label className="text-[13px] font-medium text-[#211814]">
                 Target Table:
               </label>
               <select
                 value={targetTableNumber ?? ''}
                 onChange={(e) => setTargetTableNumber(parseInt(e.target.value))}
-                className="h-[44px] px-3 rounded border border-[#DEDFD8] text-[14px]"
+                className="h-[44px] px-3 rounded border border-[#E3DAD0] text-[14px]"
               >
                 {tables
                   .filter((t) => t.status === 'available' && t.number !== transferringTable.number)
@@ -646,17 +646,17 @@ export function TablesView({
               </select>
             </div>
 
-            <div className="pt-3 border-t border-[#DEDFD8] flex justify-end gap-2">
+            <div className="pt-3 border-t border-[#E3DAD0] flex justify-end gap-2">
               <button
                 onClick={() => setTransferringTable(null)}
-                className="h-[40px] px-4 rounded border border-[#DEDFD8] text-[14px]"
+                className="h-[40px] px-4 rounded border border-[#E3DAD0] text-[14px]"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmTransfer}
                 disabled={targetTableNumber === null}
-                className="h-[40px] px-5 rounded bg-[#3D580B] disabled:opacity-50 text-white text-[14px] font-semibold hover:bg-[#314609]"
+                className="h-[40px] px-5 rounded bg-[#7A262E] disabled:opacity-50 text-white text-[14px] font-semibold hover:bg-[#611D24]"
               >
                 Confirm transfer
               </button>

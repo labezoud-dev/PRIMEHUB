@@ -461,7 +461,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F7F6F3] text-[#282824] font-sans antialiased selection:bg-[#EDF3E4] selection:text-[#3D580B]">
+    <div className="min-h-screen flex bg-[#F8F4EE] text-[#211814] font-sans antialiased selection:bg-[#F7ECEE] selection:text-[#7A262E]">
       <Navigation
         activeNav={route.nav}
         onSelectNav={navigateTo}

@@ -615,16 +615,16 @@ export function RegisterView({
   }, [customers, customerSearch]);
 
   return (
-    <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden bg-[#F7F6F3]">
+    <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden bg-[#F8F4EE]">
       {/* Mobile View Switcher */}
-      <div className="md:hidden flex border-b border-[#DEDFD8] bg-[#FFFFFF] p-1.5 gap-1.5 shrink-0">
+      <div className="md:hidden flex border-b border-[#E3DAD0] bg-[#FFFFFF] p-1.5 gap-1.5 shrink-0">
         <button
           type="button"
           onClick={() => setMobileView('menu')}
           className={`flex-1 h-11 rounded-md text-[13px] font-semibold transition-colors ${
             mobileView === 'menu'
-              ? 'bg-[#EDF3E4] text-[#3D580B] border border-[#3D580B]/30'
-              : 'text-[#63635D] hover:bg-[#F7F6F3]'
+              ? 'bg-[#F7ECEE] text-[#7A262E] border border-[#7A262E]/30'
+              : 'text-[#64564E] hover:bg-[#F8F4EE]'
           }`}
         >
           Menu
@@ -634,8 +634,8 @@ export function RegisterView({
           onClick={() => setMobileView('ticket')}
           className={`flex-1 h-11 rounded-md text-[13px] font-semibold transition-colors flex items-center justify-center gap-1.5 ${
             mobileView === 'ticket'
-              ? 'bg-[#EDF3E4] text-[#3D580B] border border-[#3D580B]/30'
-              : 'text-[#63635D] hover:bg-[#F7F6F3]'
+              ? 'bg-[#F7ECEE] text-[#7A262E] border border-[#7A262E]/30'
+              : 'text-[#64564E] hover:bg-[#F8F4EE]'
           }`}
         >
           <span>Ticket ({activeLines.reduce((s, l) => s + l.quantity, 0)})</span>
@@ -653,7 +653,7 @@ export function RegisterView({
       >
         {/* Happy Hour Banner */}
         {liveScheduledRules.length > 0 && !hhBannerDismissed && (
-          <div className="mb-2.5 min-h-[40px] px-3 py-1.5 rounded-lg bg-[#EDF3E4] border border-[#3D580B]/30 flex items-center justify-between gap-2 text-[13px] font-semibold text-[#3D580B]">
+          <div className="mb-2.5 min-h-[40px] px-3 py-1.5 rounded-lg bg-[#F7ECEE] border border-[#7A262E]/30 flex items-center justify-between gap-2 text-[13px] font-semibold text-[#7A262E]">
             <div className="flex items-center gap-2 min-w-0">
               <Timer className="w-4 h-4 shrink-0" />
               <span className="truncate">
@@ -665,7 +665,7 @@ export function RegisterView({
               type="button"
               aria-label="Hide happy hour banner"
               onClick={() => setHhBannerDismissed(true)}
-              className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#3D580B] hover:bg-white/60 shrink-0"
+              className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#7A262E] hover:bg-white/60 shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -675,19 +675,19 @@ export function RegisterView({
         {/* Search + Tile Style Toggle */}
         <div className="flex items-center gap-2 mb-3 shrink-0">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#63635D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#64564E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search item name or code (e.g. STR-01)..."
-              className="w-full h-[44px] pl-10 pr-10 rounded-lg border border-[#DEDFD8] bg-[#FFFFFF] text-[14px] text-[#282824] placeholder:text-[#63635D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D580B]"
+              className="w-full h-[44px] pl-10 pr-10 rounded-lg border border-[#E3DAD0] bg-[#FFFFFF] text-[14px] text-[#211814] placeholder:text-[#64564E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A262E]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="w-11 h-11 absolute right-0 top-0 text-[#63635D] hover:text-[#282824] flex items-center justify-center"
+                className="w-11 h-11 absolute right-0 top-0 text-[#64564E] hover:text-[#211814] flex items-center justify-center"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -695,7 +695,7 @@ export function RegisterView({
             )}
           </div>
 
-          <div className="inline-flex rounded-lg border border-[#DEDFD8] bg-white p-0.5 shrink-0">
+          <div className="inline-flex rounded-lg border border-[#E3DAD0] bg-white p-0.5 shrink-0">
             <button
               type="button"
               aria-label="Photo tiles"
@@ -705,8 +705,8 @@ export function RegisterView({
               }
               className={`w-11 h-10 rounded-md flex items-center justify-center ${
                 tileStyle === 'photo'
-                  ? 'bg-[#282824] text-white'
-                  : 'text-[#282824] hover:bg-[#F7F6F3]'
+                  ? 'bg-[#211814] text-white'
+                  : 'text-[#211814] hover:bg-[#F8F4EE]'
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -720,8 +720,8 @@ export function RegisterView({
               }
               className={`w-11 h-10 rounded-md flex items-center justify-center ${
                 tileStyle === 'compact'
-                  ? 'bg-[#282824] text-white'
-                  : 'text-[#282824] hover:bg-[#F7F6F3]'
+                  ? 'bg-[#211814] text-white'
+                  : 'text-[#211814] hover:bg-[#F8F4EE]'
               }`}
             >
               <Rows3 className="w-4 h-4" />
@@ -736,8 +736,8 @@ export function RegisterView({
             onClick={() => setSelectedCategoryId('all')}
             className={`h-[44px] px-4 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-colors border ${
               selectedCategoryId === 'all'
-                ? 'bg-[#282824] text-white border-[#282824]'
-                : 'bg-[#FFFFFF] text-[#282824] border-[#DEDFD8] hover:bg-[#ecebe6]'
+                ? 'bg-[#211814] text-white border-[#211814]'
+                : 'bg-[#FFFFFF] text-[#211814] border-[#E3DAD0] hover:bg-[#EDE4D8]'
             }`}
           >
             All Items
@@ -752,8 +752,8 @@ export function RegisterView({
                 onClick={() => setSelectedCategoryId(cat.id)}
                 className={`h-[44px] px-4 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-colors border ${
                   selectedCategoryId === cat.id
-                    ? 'bg-[#282824] text-white border-[#282824]'
-                    : 'bg-[#FFFFFF] text-[#282824] border-[#DEDFD8] hover:bg-[#ecebe6]'
+                    ? 'bg-[#211814] text-white border-[#211814]'
+                    : 'bg-[#FFFFFF] text-[#211814] border-[#E3DAD0] hover:bg-[#EDE4D8]'
                 }`}
               >
                 {cat.name}
@@ -763,11 +763,11 @@ export function RegisterView({
 
         {/* O6: 86 Board Strip */}
         {(eightySixedItems.length > 0 || lowStockItems.length > 0) && (
-          <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-white border border-[#DEDFD8] flex items-center justify-between gap-2 text-[12px]">
-            <div className="truncate text-[#63635D]">
+          <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-white border border-[#E3DAD0] flex items-center justify-between gap-2 text-[12px]">
+            <div className="truncate text-[#64564E]">
               {eightySixedItems.length > 0 && (
                 <span>
-                  <strong className="text-[#AD3030]">86'd:</strong>{' '}
+                  <strong className="text-[#A82D2D]">86'd:</strong>{' '}
                   {eightySixedItems.map((m) => m.name).join(', ')}
                 </span>
               )}
@@ -776,7 +776,7 @@ export function RegisterView({
               )}
               {lowStockItems.length > 0 && (
                 <span>
-                  <strong className="text-[#825400]">Low:</strong>{' '}
+                  <strong className="text-[#8A5600]">Low:</strong>{' '}
                   {lowStockItems
                     .map((m) => `${m.name} (${m.stockOnHand})`)
                     .join(', ')}
@@ -785,7 +785,7 @@ export function RegisterView({
             </div>
             <a
               href="#/inventory"
-              className="text-[#3D580B] font-semibold hover:underline shrink-0"
+              className="text-[#7A262E] font-semibold hover:underline shrink-0"
             >
               Inventory
             </a>
@@ -808,28 +808,28 @@ export function RegisterView({
               let badgeAria = '';
               if (isUnavailable) {
                 badgeNode = (
-                  <span className="px-1.5 py-0.5 rounded bg-[#FDECEC] text-[#AD3030] text-[11px] font-semibold">
+                  <span className="px-1.5 py-0.5 rounded bg-[#FCEBEB] text-[#A82D2D] text-[11px] font-semibold">
                     86'd
                   </span>
                 );
                 badgeAria = ", 86'd";
               } else if (st === 'low') {
                 badgeNode = (
-                  <span className="px-1.5 py-0.5 rounded bg-[#FFF2D1] text-[#825400] text-[11px] font-semibold tabular-nums">
+                  <span className="px-1.5 py-0.5 rounded bg-[#FDF0D5] text-[#8A5600] text-[11px] font-semibold tabular-nums">
                     {item.stockOnHand} left
                   </span>
                 );
                 badgeAria = `, ${item.stockOnHand} left`;
               } else if (hhRule) {
                 badgeNode = (
-                  <span className="px-1.5 py-0.5 rounded bg-[#EDF3E4] text-[#3D580B] text-[11px] font-semibold tabular-nums">
+                  <span className="px-1.5 py-0.5 rounded bg-[#F7ECEE] text-[#7A262E] text-[11px] font-semibold tabular-nums">
                     {scheduledRuleBadgeText(hhRule)}
                   </span>
                 );
                 badgeAria = ', happy hour price';
               } else if (hasMods) {
                 badgeNode = (
-                  <span className="text-[11px] text-[#63635D] font-medium">
+                  <span className="text-[11px] text-[#64564E] font-medium">
                     Options
                   </span>
                 );
@@ -848,20 +848,20 @@ export function RegisterView({
                     onClick={() => handleItemTileClick(item)}
                     className={`h-[104px] p-3 rounded-[10px] border text-left flex flex-col justify-between transition-all ${
                       isUnavailable
-                        ? 'bg-[#F7F6F3] border-[#DEDFD8] cursor-not-allowed'
-                        : 'bg-[#FFFFFF] border-[#DEDFD8] hover:border-[#3D580B] active:bg-[#EDF3E4] active:scale-[0.98]'
-                    } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D580B]`}
+                        ? 'bg-[#F8F4EE] border-[#E3DAD0] cursor-not-allowed'
+                        : 'bg-[#FFFFFF] border-[#E3DAD0] hover:border-[#7A262E] active:bg-[#F7ECEE] active:scale-[0.98]'
+                    } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A262E]`}
                   >
                     <div>
-                      <span className="font-serif font-semibold text-[15px] leading-[19px] text-[#282824] line-clamp-2 block">
+                      <span className="font-serif font-semibold text-[15px] leading-[19px] text-[#211814] line-clamp-2 block">
                         {item.name}
                       </span>
-                      <span className="text-[11px] text-[#63635D] block mt-0.5">
+                      <span className="text-[11px] text-[#64564E] block mt-0.5">
                         {item.code}
                       </span>
                     </div>
                     <div className="flex items-center justify-between w-full">
-                      <span className="font-bold text-[15px] text-[#282824] tabular-nums">
+                      <span className="font-bold text-[15px] text-[#211814] tabular-nums">
                         {formatCents(item.priceCents)}
                       </span>
                       {badgeNode}
@@ -880,9 +880,9 @@ export function RegisterView({
                   onClick={() => handleItemTileClick(item)}
                   className={`rounded-[10px] border text-left flex flex-col overflow-hidden transition-all ${
                     isUnavailable
-                      ? 'bg-[#FFFFFF] border-[#DEDFD8] cursor-not-allowed'
-                      : 'bg-[#FFFFFF] border-[#DEDFD8] hover:border-[#3D580B] active:bg-[#EDF3E4] active:scale-[0.98]'
-                  } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D580B]`}
+                      ? 'bg-[#FFFFFF] border-[#E3DAD0] cursor-not-allowed'
+                      : 'bg-[#FFFFFF] border-[#E3DAD0] hover:border-[#7A262E] active:bg-[#F7ECEE] active:scale-[0.98]'
+                  } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A262E]`}
                 >
                   <div
                     className={`w-full aspect-[3/2] ${
@@ -898,11 +898,11 @@ export function RegisterView({
                     />
                   </div>
                   <div className="p-[10px_12px_12px] flex-1 flex flex-col justify-between w-full">
-                    <span className="font-serif font-semibold text-[15px] leading-[19px] text-[#282824] line-clamp-2 min-h-[38px] block">
+                    <span className="font-serif font-semibold text-[15px] leading-[19px] text-[#211814] line-clamp-2 min-h-[38px] block">
                       {item.name}
                     </span>
                     <div className="mt-1.5 flex items-center justify-between w-full gap-1">
-                      <span className="font-bold text-[15px] leading-none text-[#282824] tabular-nums">
+                      <span className="font-bold text-[15px] leading-none text-[#211814] tabular-nums">
                         {formatCents(item.priceCents)}
                       </span>
                       {badgeNode}
@@ -917,25 +917,25 @@ export function RegisterView({
 
       {/* RIGHT: ORDER TICKET PANEL */}
       <div
-        className={`w-full md:w-[360px] lg:w-[400px] bg-[#FFFFFF] border-l border-[#DEDFD8] flex-col h-full shrink-0 ${
+        className={`w-full md:w-[360px] lg:w-[400px] bg-[#FFFFFF] border-l border-[#E3DAD0] flex-col h-full shrink-0 ${
           mobileView === 'ticket' ? 'flex' : 'hidden md:flex'
         }`}
       >
         {/* Ticket Header */}
-        <div className="p-3.5 border-b border-[#DEDFD8] flex flex-col gap-2.5 bg-[#FFFFFF] shrink-0">
+        <div className="p-3.5 border-b border-[#E3DAD0] flex flex-col gap-2.5 bg-[#FFFFFF] shrink-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-bold text-[16px] text-[#282824] tracking-tight">
+            <span className="font-bold text-[16px] text-[#211814] tracking-tight">
               {currentOrder.orderNumber}
             </span>
 
-            <div className="inline-flex rounded-md border border-[#DEDFD8] p-0.5 bg-[#F7F6F3]">
+            <div className="inline-flex rounded-md border border-[#E3DAD0] p-0.5 bg-[#F8F4EE]">
               <button
                 type="button"
                 onClick={() => handleTypeChange('dine_in')}
                 className={`h-11 px-3 rounded text-[12px] font-semibold transition-colors ${
                   currentOrder.type === 'dine_in'
-                    ? 'bg-[#3D580B] text-white'
-                    : 'text-[#63635D] hover:text-[#282824]'
+                    ? 'bg-[#7A262E] text-white'
+                    : 'text-[#64564E] hover:text-[#211814]'
                 }`}
               >
                 Dine-in
@@ -945,8 +945,8 @@ export function RegisterView({
                 onClick={() => handleTypeChange('takeaway')}
                 className={`h-11 px-3 rounded text-[12px] font-semibold transition-colors ${
                   currentOrder.type === 'takeaway'
-                    ? 'bg-[#3D580B] text-white'
-                    : 'text-[#63635D] hover:text-[#282824]'
+                    ? 'bg-[#7A262E] text-white'
+                    : 'text-[#64564E] hover:text-[#211814]'
                 }`}
               >
                 Takeaway
@@ -966,7 +966,7 @@ export function RegisterView({
                       tableNumber: Number(e.target.value) || null,
                     })
                   }
-                  className="h-11 min-w-0 flex-1 px-2 rounded border border-[#DEDFD8] bg-[#F7F6F3] text-[#282824] font-medium truncate"
+                  className="h-11 min-w-0 flex-1 px-2 rounded border border-[#E3DAD0] bg-[#F8F4EE] text-[#211814] font-medium truncate"
                 >
                   <option value="">No table</option>
                   {tables.map((t) => {
@@ -982,8 +982,8 @@ export function RegisterView({
                   })}
                 </select>
 
-                <div className="flex items-center border border-[#DEDFD8] rounded bg-[#F7F6F3] h-11 px-2 gap-1">
-                  <GuestsIcon className="w-3.5 h-3.5 text-[#63635D]" />
+                <div className="flex items-center border border-[#E3DAD0] rounded bg-[#F8F4EE] h-11 px-2 gap-1">
+                  <GuestsIcon className="w-3.5 h-3.5 text-[#64564E]" />
                   <input
                     type="number"
                     aria-label="Guest count"
@@ -1008,9 +1008,9 @@ export function RegisterView({
                 setCustomerSearch('');
                 setIsCustomerPickerOpen(true);
               }}
-              className="h-11 px-3 rounded border border-[#DEDFD8] bg-[#F7F6F3] text-[#282824] font-medium hover:bg-[#ecebe6] flex items-center gap-1.5 truncate max-w-[180px]"
+              className="h-11 px-3 rounded border border-[#E3DAD0] bg-[#F8F4EE] text-[#211814] font-medium hover:bg-[#EDE4D8] flex items-center gap-1.5 truncate max-w-[180px]"
             >
-              <User className="w-3.5 h-3.5 text-[#63635D] shrink-0" />
+              <User className="w-3.5 h-3.5 text-[#64564E] shrink-0" />
               <span className="truncate">
                 {currentOrder.customerName || 'Guest'}
               </span>
@@ -1021,8 +1021,8 @@ export function RegisterView({
         {/* Ticket Lines */}
         <div className="flex-1 overflow-y-auto no-scrollbar p-3 flex flex-col gap-2">
           {currentOrder.lines.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-[#63635D]">
-              <p className="font-medium text-[15px] text-[#282824]">Ticket is empty</p>
+            <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-[#64564E]">
+              <p className="font-medium text-[15px] text-[#211814]">Ticket is empty</p>
               <p className="text-[13px] mt-1">Tap any dish to add it to this check.</p>
             </div>
           ) : (
@@ -1033,10 +1033,10 @@ export function RegisterView({
                   key={line.id}
                   className={`p-3 rounded-lg border transition-colors ${
                     line.voided
-                      ? 'bg-[#FDECEC]/40 border-[#AD3030]/20 opacity-75'
+                      ? 'bg-[#FCEBEB]/40 border-[#A82D2D]/20 opacity-75'
                       : line.sent
-                      ? 'bg-[#F7F6F3] border-[#DEDFD8]'
-                      : 'bg-[#FFFFFF] border-[#3D580B]/40'
+                      ? 'bg-[#F8F4EE] border-[#E3DAD0]'
+                      : 'bg-[#FFFFFF] border-[#7A262E]/40'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2.5">
@@ -1053,11 +1053,11 @@ export function RegisterView({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-bold text-[14px] text-[#282824] tabular-nums">
+                        <span className="font-bold text-[14px] text-[#211814] tabular-nums">
                           {line.quantity}x
                         </span>
                         <span
-                          className={`font-semibold text-[14px] text-[#282824] leading-snug ${
+                          className={`font-semibold text-[14px] text-[#211814] leading-snug ${
                             line.voided ? 'line-through' : ''
                           }`}
                         >
@@ -1066,7 +1066,7 @@ export function RegisterView({
                       </div>
 
                       {line.selectedModifiers.map((mod, i) => (
-                        <span key={i} className="block text-[12px] text-[#63635D] pl-3">
+                        <span key={i} className="block text-[12px] text-[#64564E] pl-3">
                           + {mod.optionName}{' '}
                           {mod.priceDeltaCents > 0 &&
                             `(${formatCents(mod.priceDeltaCents * line.quantity)})`}
@@ -1074,7 +1074,7 @@ export function RegisterView({
                       ))}
 
                       {line.lineNote && (
-                        <span className="block text-[12px] text-[#3D580B] italic pl-3 mt-0.5">
+                        <span className="block text-[12px] text-[#7A262E] italic pl-3 mt-0.5">
                           "{line.lineNote}"
                         </span>
                       )}
@@ -1084,8 +1084,8 @@ export function RegisterView({
                           <span
                             className={`font-medium ${
                               line.lineDiscountType === 'comp'
-                                ? 'text-[#AD3030]'
-                                : 'text-[#3D580B]'
+                                ? 'text-[#A82D2D]'
+                                : 'text-[#7A262E]'
                             }`}
                           >
                             {line.lineDiscountLabel || 'Discount'}
@@ -1094,8 +1094,8 @@ export function RegisterView({
                             <span
                               className={`font-semibold tabular-nums ${
                                 line.lineDiscountType === 'comp'
-                                  ? 'text-[#AD3030]'
-                                  : 'text-[#3D580B]'
+                                  ? 'text-[#A82D2D]'
+                                  : 'text-[#7A262E]'
                               }`}
                             >
                               −{formatCents(line.lineDiscountCents)}
@@ -1103,7 +1103,7 @@ export function RegisterView({
                             <button
                               type="button"
                               onClick={() => handleRemoveLineDiscount(line)}
-                              className="min-h-[44px] px-1 text-[11px] font-semibold text-[#63635D] hover:text-[#AD3030]"
+                              className="min-h-[44px] px-1 text-[11px] font-semibold text-[#64564E] hover:text-[#A82D2D]"
                             >
                               Remove
                             </button>
@@ -1112,27 +1112,27 @@ export function RegisterView({
                       )}
 
                       {line.voided && (
-                        <span className="block text-[11px] text-[#AD3030] font-semibold mt-1">
+                        <span className="block text-[11px] text-[#A82D2D] font-semibold mt-1">
                           VOIDED ({line.voidReason})
                         </span>
                       )}
                     </div>
 
-                    <span className="font-bold text-[14px] text-[#282824] tabular-nums shrink-0">
+                    <span className="font-bold text-[14px] text-[#211814] tabular-nums shrink-0">
                       {formatCents(line.lineTotalCents)}
                     </span>
                   </div>
 
                   {!line.voided && (
-                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#DEDFD8]/60 relative">
+                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#E3DAD0]/60 relative">
                       <div className="flex items-center gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold">
                           <span
                             className={`w-2 h-2 rounded-full ${
-                              line.sent ? 'bg-[#63635D]' : 'bg-[#3D580B]'
+                              line.sent ? 'bg-[#64564E]' : 'bg-[#7A262E]'
                             }`}
                           />
-                          <span className={line.sent ? 'text-[#63635D]' : 'text-[#3D580B]'}>
+                          <span className={line.sent ? 'text-[#64564E]' : 'text-[#7A262E]'}>
                             {line.sent ? 'SENT' : 'UNSENT'}
                           </span>
                         </span>
@@ -1140,12 +1140,12 @@ export function RegisterView({
 
                       <div className="flex items-center gap-1">
                         {!line.sent && (
-                          <div className="flex items-center border border-[#DEDFD8] rounded bg-[#FFFFFF] mr-1">
+                          <div className="flex items-center border border-[#E3DAD0] rounded bg-[#FFFFFF] mr-1">
                             <button
                               type="button"
                               aria-label="Decrease quantity"
                               onClick={() => handleUpdateLineQuantity(line.id, -1)}
-                              className="w-11 h-11 flex items-center justify-center text-[#282824] hover:bg-[#F7F6F3] font-bold"
+                              className="w-11 h-11 flex items-center justify-center text-[#211814] hover:bg-[#F8F4EE] font-bold"
                             >
                               -
                             </button>
@@ -1156,7 +1156,7 @@ export function RegisterView({
                               type="button"
                               aria-label="Increase quantity"
                               onClick={() => handleUpdateLineQuantity(line.id, 1)}
-                              className="w-11 h-11 flex items-center justify-center text-[#282824] hover:bg-[#F7F6F3] font-bold"
+                              className="w-11 h-11 flex items-center justify-center text-[#211814] hover:bg-[#F8F4EE] font-bold"
                             >
                               +
                             </button>
@@ -1170,7 +1170,7 @@ export function RegisterView({
                               setEditingLine(line);
                               setSelectedMenuItem(item);
                             }}
-                            className="h-11 px-2.5 rounded text-[12px] font-semibold text-[#63635D] hover:text-[#282824] hover:bg-[#F7F6F3]"
+                            className="h-11 px-2.5 rounded text-[12px] font-semibold text-[#64564E] hover:text-[#211814] hover:bg-[#F8F4EE]"
                           >
                             Edit
                           </button>
@@ -1183,7 +1183,7 @@ export function RegisterView({
                           onClick={() =>
                             setOpenLineMenuId(openLineMenuId === line.id ? null : line.id)
                           }
-                          className="w-11 h-11 rounded flex items-center justify-center text-[#63635D] hover:text-[#282824] hover:bg-[#F7F6F3]"
+                          className="w-11 h-11 rounded flex items-center justify-center text-[#64564E] hover:text-[#211814] hover:bg-[#F8F4EE]"
                         >
                           <MoreHorizontal className="w-4 h-4" />
                         </button>
@@ -1191,7 +1191,7 @@ export function RegisterView({
                         {openLineMenuId === line.id && (
                           <div
                             role="menu"
-                            className="absolute right-0 bottom-12 z-20 w-44 rounded-lg border border-[#DEDFD8] bg-white py-1"
+                            className="absolute right-0 bottom-12 z-20 w-44 rounded-lg border border-[#E3DAD0] bg-white py-1"
                             style={{ boxShadow: '0 8px 24px rgba(35,30,20,0.14)' }}
                           >
                             {!line.sent && item && (
@@ -1203,7 +1203,7 @@ export function RegisterView({
                                   setEditingLine(line);
                                   setSelectedMenuItem(item);
                                 }}
-                                className="w-full h-11 px-3 text-left text-[13px] font-medium hover:bg-[#F7F6F3]"
+                                className="w-full h-11 px-3 text-left text-[13px] font-medium hover:bg-[#F8F4EE]"
                               >
                                 Edit
                               </button>
@@ -1219,7 +1219,7 @@ export function RegisterView({
                                 setItemDiscError('');
                                 setDiscountingLine(line);
                               }}
-                              className="w-full h-11 px-3 text-left text-[13px] font-medium hover:bg-[#F7F6F3]"
+                              className="w-full h-11 px-3 text-left text-[13px] font-medium hover:bg-[#F8F4EE]"
                             >
                               Discount item…
                             </button>
@@ -1233,7 +1233,7 @@ export function RegisterView({
                                 setCompError('');
                                 setCompingLine(line);
                               }}
-                              className="w-full h-11 px-3 text-left text-[13px] font-medium hover:bg-[#F7F6F3]"
+                              className="w-full h-11 px-3 text-left text-[13px] font-medium hover:bg-[#F8F4EE]"
                             >
                               Comp item…
                             </button>
@@ -1248,7 +1248,7 @@ export function RegisterView({
                                   handleUpdateLineQuantity(line.id, -line.quantity);
                                 }
                               }}
-                              className="w-full h-11 px-3 text-left text-[13px] font-medium text-[#AD3030] hover:bg-[#FDECEC]"
+                              className="w-full h-11 px-3 text-left text-[13px] font-medium text-[#A82D2D] hover:bg-[#FCEBEB]"
                             >
                               {line.sent ? 'Void item…' : 'Remove'}
                             </button>
@@ -1264,9 +1264,9 @@ export function RegisterView({
         </div>
 
         {/* Footer Totals & Actions */}
-        <div className="p-3.5 border-t border-[#DEDFD8] bg-[#F7F6F3] flex flex-col gap-3 shrink-0">
+        <div className="p-3.5 border-t border-[#E3DAD0] bg-[#F8F4EE] flex flex-col gap-3 shrink-0">
           <div>
-            <label className="text-[11px] font-semibold text-[#63635D] uppercase tracking-wider block mb-1">
+            <label className="text-[11px] font-semibold text-[#64564E] uppercase tracking-wider block mb-1">
               Preparation note (Kitchen / Allergens)
             </label>
             <input
@@ -1276,16 +1276,16 @@ export function RegisterView({
                 onUpdateOrder({ ...currentOrder, prepNote: e.target.value })
               }
               placeholder="e.g. Nut allergy, bring sauce on side..."
-              className="w-full h-11 px-2.5 rounded border border-[#DEDFD8] bg-[#FFFFFF] text-[13px]"
+              className="w-full h-11 px-2.5 rounded border border-[#E3DAD0] bg-[#FFFFFF] text-[13px]"
             />
           </div>
 
           <button
             type="button"
             onClick={() => setIsDiscountSheetOpen(true)}
-            className="w-full h-11 px-3 rounded-lg border border-[#DEDFD8] bg-white text-[13px] font-semibold text-[#282824] hover:bg-[#F7F6F3] flex items-center justify-center gap-2"
+            className="w-full h-11 px-3 rounded-lg border border-[#E3DAD0] bg-white text-[13px] font-semibold text-[#211814] hover:bg-[#F8F4EE] flex items-center justify-center gap-2"
           >
-            <BadgePercent className="w-3.5 h-3.5 text-[#3D580B]" />
+            <BadgePercent className="w-3.5 h-3.5 text-[#7A262E]" />
             <span>Discounts & coupons</span>
           </button>
 
@@ -1296,9 +1296,9 @@ export function RegisterView({
               type="button"
               onClick={() => onHoldOrder(currentOrder)}
               disabled={activeLines.length === 0}
-              className="h-11 rounded-md border border-[#DEDFD8] bg-[#FFFFFF] text-[#282824] text-[13px] font-semibold hover:bg-[#ecebe6] flex items-center justify-center gap-1.5 disabled:opacity-50"
+              className="h-11 rounded-md border border-[#E3DAD0] bg-[#FFFFFF] text-[#211814] text-[13px] font-semibold hover:bg-[#EDE4D8] flex items-center justify-center gap-1.5 disabled:opacity-50"
             >
-              <PauseCircle className="w-4 h-4 text-[#63635D]" />
+              <PauseCircle className="w-4 h-4 text-[#64564E]" />
               Hold draft
             </button>
 
@@ -1306,7 +1306,7 @@ export function RegisterView({
               type="button"
               onClick={handleSendToKitchen}
               disabled={unsentCount === 0}
-              className="h-12 rounded-md bg-[#282824] text-white text-[13px] font-semibold hover:bg-black flex items-center justify-center gap-1.5 disabled:opacity-40"
+              className="h-12 rounded-md bg-[#211814] text-white text-[13px] font-semibold hover:bg-black flex items-center justify-center gap-1.5 disabled:opacity-40"
             >
               <Send className="w-4 h-4" />
               {unsentCount > 0 ? `Send order (${unsentCount})` : 'Order sent'}
@@ -1318,7 +1318,7 @@ export function RegisterView({
               <button
                 type="button"
                 onClick={() => onOpenReceipt(currentOrder)}
-                className="h-[48px] px-4 rounded-md border border-[#DEDFD8] bg-white text-[#282824] text-[14px] font-semibold hover:bg-[#F7F6F3] flex items-center justify-center gap-1.5"
+                className="h-[48px] px-4 rounded-md border border-[#E3DAD0] bg-white text-[#211814] text-[14px] font-semibold hover:bg-[#F8F4EE] flex items-center justify-center gap-1.5"
               >
                 <Printer className="w-4 h-4" />
                 Receipt
@@ -1326,7 +1326,7 @@ export function RegisterView({
               <button
                 type="button"
                 onClick={() => onCloseOrder(currentOrder)}
-                className="flex-1 h-[48px] rounded-md bg-[#256044] text-white text-[15px] font-semibold hover:bg-[#1f5039] flex items-center justify-center gap-2"
+                className="flex-1 h-[48px] rounded-md bg-[#245C42] text-white text-[15px] font-semibold hover:bg-[#1f5039] flex items-center justify-center gap-2"
               >
                 <CheckCircle className="w-5 h-5" />
                 Close order & Clear
@@ -1337,7 +1337,7 @@ export function RegisterView({
               type="button"
               onClick={() => setIsPaymentOpen(true)}
               disabled={activeLines.length === 0}
-              className="h-[48px] rounded-md bg-[#3D580B] text-white text-[15px] font-semibold hover:bg-[#314609] flex items-center justify-center gap-2 disabled:opacity-50"
+              className="h-[48px] rounded-md bg-[#7A262E] text-white text-[15px] font-semibold hover:bg-[#611D24] flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <span>Take payment</span>
               <span className="tabular-nums font-bold">
@@ -1423,7 +1423,7 @@ export function RegisterView({
         titleId="cust-picker-title"
         maxWidthClass="max-w-[440px]"
       >
-        <div className="p-4 border-b border-[#DEDFD8] flex items-center justify-between">
+        <div className="p-4 border-b border-[#E3DAD0] flex items-center justify-between">
           <h2 id="cust-picker-title" className="font-serif font-semibold text-[18px]">
             Select Guest
           </h2>
@@ -1431,7 +1431,7 @@ export function RegisterView({
             type="button"
             onClick={() => setIsCustomerPickerOpen(false)}
             aria-label="Close guest picker"
-            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#63635D]"
+            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#64564E]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -1442,9 +1442,9 @@ export function RegisterView({
             value={customerSearch}
             onChange={(e) => setCustomerSearch(e.target.value)}
             placeholder="Search by name or phone..."
-            className="w-full h-11 px-3 rounded-[6px] border border-[#DEDFD8] text-[14px]"
+            className="w-full h-11 px-3 rounded-[6px] border border-[#E3DAD0] text-[14px]"
           />
-          <div className="divide-y divide-[#DEDFD8] border border-[#DEDFD8] rounded-lg max-h-72 overflow-y-auto">
+          <div className="divide-y divide-[#E3DAD0] border border-[#E3DAD0] rounded-lg max-h-72 overflow-y-auto">
             {currentOrder.customerId && (
               <button
                 type="button"
@@ -1452,7 +1452,7 @@ export function RegisterView({
                   onUpdateOrder({ ...currentOrder, customerId: null, customerName: null });
                   setIsCustomerPickerOpen(false);
                 }}
-                className="w-full h-11 px-3 text-left text-[13px] font-semibold text-[#AD3030] hover:bg-[#FDECEC]"
+                className="w-full h-11 px-3 text-left text-[13px] font-semibold text-[#A82D2D] hover:bg-[#FCEBEB]"
               >
                 Clear guest link
               </button>
@@ -1465,13 +1465,13 @@ export function RegisterView({
                   onUpdateOrder({ ...currentOrder, customerId: c.id, customerName: c.name });
                   setIsCustomerPickerOpen(false);
                 }}
-                className="w-full min-h-[48px] px-3 py-2 text-left hover:bg-[#F7F6F3] flex items-center justify-between"
+                className="w-full min-h-[48px] px-3 py-2 text-left hover:bg-[#F8F4EE] flex items-center justify-between"
               >
                 <div>
-                  <div className="text-[14px] font-semibold text-[#282824]">{c.name}</div>
-                  <div className="text-[12px] text-[#63635D]">{c.phone}</div>
+                  <div className="text-[14px] font-semibold text-[#211814]">{c.name}</div>
+                  <div className="text-[12px] text-[#64564E]">{c.phone}</div>
                 </div>
-                {currentOrder.customerId === c.id && <Check className="w-4 h-4 text-[#3D580B]" />}
+                {currentOrder.customerId === c.id && <Check className="w-4 h-4 text-[#7A262E]" />}
               </button>
             ))}
           </div>
@@ -1485,7 +1485,7 @@ export function RegisterView({
         titleId="item-disc-title"
         maxWidthClass="max-w-[420px]"
       >
-        <div className="p-4 border-b border-[#DEDFD8] flex items-center justify-between">
+        <div className="p-4 border-b border-[#E3DAD0] flex items-center justify-between">
           <h2 id="item-disc-title" className="font-serif font-semibold text-[18px]">
             Discount {discountingLine?.nameSnapshot}
           </h2>
@@ -1493,7 +1493,7 @@ export function RegisterView({
             type="button"
             onClick={() => setDiscountingLine(null)}
             aria-label="Close item discount"
-            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#63635D]"
+            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#64564E]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -1505,7 +1505,7 @@ export function RegisterView({
               aria-pressed={itemDiscKind === 'percent'}
               onClick={() => setItemDiscKind('percent')}
               className={`h-11 rounded-lg border text-[13px] font-semibold ${
-                itemDiscKind === 'percent' ? 'bg-[#282824] text-white' : 'border-[#DEDFD8]'
+                itemDiscKind === 'percent' ? 'bg-[#211814] text-white' : 'border-[#E3DAD0]'
               }`}
             >
               Percent
@@ -1515,7 +1515,7 @@ export function RegisterView({
               aria-pressed={itemDiscKind === 'amount'}
               onClick={() => setItemDiscKind('amount')}
               className={`h-11 rounded-lg border text-[13px] font-semibold ${
-                itemDiscKind === 'amount' ? 'bg-[#282824] text-white' : 'border-[#DEDFD8]'
+                itemDiscKind === 'amount' ? 'bg-[#211814] text-white' : 'border-[#E3DAD0]'
               }`}
             >
               Fixed $ per item
@@ -1528,7 +1528,7 @@ export function RegisterView({
                   key={pct}
                   type="button"
                   onClick={() => setItemDiscVal(pct)}
-                  className="h-11 rounded-lg border border-[#DEDFD8] text-[13px] font-semibold hover:bg-[#F7F6F3]"
+                  className="h-11 rounded-lg border border-[#E3DAD0] text-[13px] font-semibold hover:bg-[#F8F4EE]"
                 >
                   {pct}%
                 </button>
@@ -1540,7 +1540,7 @@ export function RegisterView({
             step={itemDiscKind === 'percent' ? '1' : '0.50'}
             value={itemDiscVal}
             onChange={(e) => setItemDiscVal(e.target.value)}
-            className="w-full h-11 px-3 rounded-[6px] border border-[#DEDFD8] text-[14px] tabular-nums"
+            className="w-full h-11 px-3 rounded-[6px] border border-[#E3DAD0] text-[14px] tabular-nums"
           />
           <input
             type="text"
@@ -1548,20 +1548,20 @@ export function RegisterView({
             value={itemDiscReason}
             onChange={(e) => setItemDiscReason(e.target.value)}
             placeholder="e.g. Small portion"
-            className="w-full h-11 px-3 rounded-[6px] border border-[#DEDFD8] text-[14px]"
+            className="w-full h-11 px-3 rounded-[6px] border border-[#E3DAD0] text-[14px]"
           />
-          {itemDiscError && <p className="text-[12px] text-[#AD3030]">{itemDiscError}</p>}
+          {itemDiscError && <p className="text-[12px] text-[#A82D2D]">{itemDiscError}</p>}
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setDiscountingLine(null)}
-              className="h-11 px-4 rounded-lg border border-[#DEDFD8] text-[14px] font-semibold"
+              className="h-11 px-4 rounded-lg border border-[#E3DAD0] text-[14px] font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="h-11 px-5 rounded-lg bg-[#3D580B] text-white text-[14px] font-semibold"
+              className="h-11 px-5 rounded-lg bg-[#7A262E] text-white text-[14px] font-semibold"
             >
               Apply
             </button>
@@ -1576,7 +1576,7 @@ export function RegisterView({
         titleId="comp-item-title"
         maxWidthClass="max-w-[420px]"
       >
-        <div className="p-4 border-b border-[#DEDFD8] flex items-center justify-between">
+        <div className="p-4 border-b border-[#E3DAD0] flex items-center justify-between">
           <h2 id="comp-item-title" className="font-serif font-semibold text-[18px]">
             Comp {compingLine?.nameSnapshot}
           </h2>
@@ -1584,24 +1584,24 @@ export function RegisterView({
             type="button"
             onClick={() => setCompingLine(null)}
             aria-label="Close comp item"
-            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#63635D]"
+            className="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-[#64564E]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
         <form onSubmit={handleSaveComp} className="p-5 space-y-3 overflow-y-auto">
-          <div className="divide-y divide-[#DEDFD8] border border-[#DEDFD8] rounded-lg">
+          <div className="divide-y divide-[#E3DAD0] border border-[#E3DAD0] rounded-lg">
             {[...settings.compReasons, 'Other'].map((r) => (
               <label
                 key={r}
-                className="min-h-[44px] px-3 flex items-center gap-2.5 text-[14px] cursor-pointer hover:bg-[#F7F6F3]"
+                className="min-h-[44px] px-3 flex items-center gap-2.5 text-[14px] cursor-pointer hover:bg-[#F8F4EE]"
               >
                 <input
                   type="radio"
                   name="comp-reason"
                   checked={compReasonChoice === r}
                   onChange={() => setCompReasonChoice(r)}
-                  className="accent-[#3D580B]"
+                  className="accent-[#7A262E]"
                 />
                 <span>{r}</span>
               </label>
@@ -1613,25 +1613,25 @@ export function RegisterView({
               value={compOtherText}
               onChange={(e) => setCompOtherText(e.target.value)}
               placeholder="Enter comp reason..."
-              className="w-full h-11 px-3 rounded-[6px] border border-[#DEDFD8] text-[14px]"
+              className="w-full h-11 px-3 rounded-[6px] border border-[#E3DAD0] text-[14px]"
             />
           )}
-          <p className="text-[12px] text-[#63635D]">
+          <p className="text-[12px] text-[#64564E]">
             Comps take the full line price off and need a manager PIN.
             {activeOperator.role === 'manager' && ` Approved as ${activeOperator.name}.`}
           </p>
-          {compError && <p className="text-[12px] text-[#AD3030]">{compError}</p>}
+          {compError && <p className="text-[12px] text-[#A82D2D]">{compError}</p>}
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setCompingLine(null)}
-              className="h-11 px-4 rounded-lg border border-[#DEDFD8] text-[14px] font-semibold"
+              className="h-11 px-4 rounded-lg border border-[#E3DAD0] text-[14px] font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="h-11 px-5 rounded-lg bg-[#AD3030] text-white text-[14px] font-semibold"
+              className="h-11 px-5 rounded-lg bg-[#A82D2D] text-white text-[14px] font-semibold"
             >
               Comp item
             </button>

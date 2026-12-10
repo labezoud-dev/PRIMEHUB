@@ -17,18 +17,18 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
   return (
     <div className="fixed bottom-4 left-4 md:left-[88px] lg:left-[216px] z-[60] flex flex-col gap-2 pointer-events-none max-w-sm">
       {toasts.map((toast) => {
-        let style = 'bg-[#FFFFFF] text-[#282824] border-[#DEDFD8]';
-        let badgeStyle = 'bg-[#EDF3E4] text-[#3D580B]';
+        let style = 'bg-[#FFFFFF] text-[#211814] border-[#E3DAD0]';
+        let badgeStyle = 'bg-[#F7ECEE] text-[#7A262E]';
 
         if (toast.type === 'success') {
-          style = 'bg-[#EAF5EE] text-[#256044] border-[#256044]/20';
-          badgeStyle = 'bg-[#256044] text-[#FFFFFF]';
+          style = 'bg-[#E9F4EE] text-[#245C42] border-[#245C42]/20';
+          badgeStyle = 'bg-[#245C42] text-[#FFFFFF]';
         } else if (toast.type === 'warning') {
-          style = 'bg-[#FFF2D1] text-[#825400] border-[#825400]/20';
-          badgeStyle = 'bg-[#825400] text-[#FFFFFF]';
+          style = 'bg-[#FDF0D5] text-[#8A5600] border-[#8A5600]/20';
+          badgeStyle = 'bg-[#8A5600] text-[#FFFFFF]';
         } else if (toast.type === 'error') {
-          style = 'bg-[#FDECEC] text-[#AD3030] border-[#AD3030]/20';
-          badgeStyle = 'bg-[#AD3030] text-[#FFFFFF]';
+          style = 'bg-[#FCEBEB] text-[#A82D2D] border-[#A82D2D]/20';
+          badgeStyle = 'bg-[#A82D2D] text-[#FFFFFF]';
         }
 
         return (

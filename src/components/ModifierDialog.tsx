@@ -145,22 +145,22 @@ export function ModifierDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 overflow-y-auto">
       <div 
-        className="bg-[#FFFFFF] rounded-lg border border-[#DEDFD8] w-full max-w-[520px] flex flex-col max-h-[90vh] overflow-hidden"
+        className="bg-[#FFFFFF] rounded-lg border border-[#E3DAD0] w-full max-w-[520px] flex flex-col max-h-[90vh] overflow-hidden"
         style={{ boxShadow: '0 8px 24px rgba(35,30,20,0.14)' }}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#DEDFD8] flex items-center justify-between bg-[#F7F6F3]">
+        <div className="px-6 py-4 border-b border-[#E3DAD0] flex items-center justify-between bg-[#F8F4EE]">
           <div>
-            <h3 className="font-semibold text-[17px] text-[#282824] leading-tight">
+            <h3 className="font-semibold text-[17px] text-[#211814] leading-tight">
               {item.name}
             </h3>
-            <p className="text-[13px] text-[#63635D] mt-0.5">
+            <p className="text-[13px] text-[#64564E] mt-0.5">
               Base price: {formatCents(item.priceCents)}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-md text-[#63635D] hover:bg-[#DEDFD8]/50"
+            className="p-2 rounded-md text-[#64564E] hover:bg-[#E3DAD0]/50"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -170,17 +170,17 @@ export function ModifierDialog({
         {/* Scrollable Form Body */}
         <div className="p-6 overflow-y-auto flex flex-col gap-6">
           {/* Quantity Stepper */}
-          <div className="flex items-center justify-between p-3 rounded-lg border border-[#DEDFD8] bg-[#F7F6F3]">
+          <div className="flex items-center justify-between p-3 rounded-lg border border-[#E3DAD0] bg-[#F8F4EE]">
             <div>
-              <span className="text-[14px] font-medium text-[#282824] block">Quantity</span>
+              <span className="text-[14px] font-medium text-[#211814] block">Quantity</span>
               {item.trackStock && Number.isFinite(maxQuantity) && (
-                <span className="text-[12px] text-[#63635D]">{maxQuantity} left</span>
+                <span className="text-[12px] text-[#64564E]">{maxQuantity} left</span>
               )}
             </div>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="w-11 h-11 rounded-md border border-[#DEDFD8] bg-[#FFFFFF] flex items-center justify-center text-[#282824] hover:bg-[#F7F6F3] active:bg-[#DEDFD8]"
+                className="w-11 h-11 rounded-md border border-[#E3DAD0] bg-[#FFFFFF] flex items-center justify-center text-[#211814] hover:bg-[#F8F4EE] active:bg-[#E3DAD0]"
                 aria-label="Decrease quantity"
               >
                 <Minus className="w-4 h-4" />
@@ -191,7 +191,7 @@ export function ModifierDialog({
               <button
                 disabled={quantity >= maxQuantity}
                 onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))}
-                className="w-11 h-11 rounded-md border border-[#DEDFD8] bg-[#FFFFFF] flex items-center justify-center text-[#282824] hover:bg-[#F7F6F3] active:bg-[#DEDFD8] disabled:opacity-40"
+                className="w-11 h-11 rounded-md border border-[#E3DAD0] bg-[#FFFFFF] flex items-center justify-center text-[#211814] hover:bg-[#F8F4EE] active:bg-[#E3DAD0] disabled:opacity-40"
                 aria-label="Increase quantity"
               >
                 <Plus className="w-4 h-4" />
@@ -207,15 +207,15 @@ export function ModifierDialog({
             return (
               <div key={group.id} className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[14px] font-semibold text-[#282824]">
+                  <span className="text-[14px] font-semibold text-[#211814]">
                     {group.name}
                     {group.minRequired > 0 && (
-                      <span className="text-[#3D580B] text-[12px] ml-1.5 font-normal">
+                      <span className="text-[#7A262E] text-[12px] ml-1.5 font-normal">
                         *(Required)
                       </span>
                     )}
                   </span>
-                  <span className="text-[12px] text-[#63635D]">
+                  <span className="text-[12px] text-[#64564E]">
                     {group.selectionType === 'single'
                       ? 'Select 1'
                       : `Select up to ${group.maxAllowed}`}
@@ -223,7 +223,7 @@ export function ModifierDialog({
                 </div>
 
                 {error && (
-                  <div className="flex items-center gap-1.5 text-[12px] text-[#AD3030] bg-[#FDECEC] p-2 rounded-md">
+                  <div className="flex items-center gap-1.5 text-[12px] text-[#A82D2D] bg-[#FCEBEB] p-2 rounded-md">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -237,8 +237,8 @@ export function ModifierDialog({
                         key={option.id}
                         className={`flex items-center justify-between p-3 rounded-md border cursor-pointer transition-colors ${
                           isChecked
-                            ? 'bg-[#EDF3E4] border-[#3D580B] text-[#282824]'
-                            : 'bg-[#FFFFFF] border-[#DEDFD8] text-[#282824] hover:bg-[#F7F6F3]'
+                            ? 'bg-[#F7ECEE] border-[#7A262E] text-[#211814]'
+                            : 'bg-[#FFFFFF] border-[#E3DAD0] text-[#211814] hover:bg-[#F8F4EE]'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
@@ -247,12 +247,12 @@ export function ModifierDialog({
                             name={`group-${group.id}`}
                             checked={isChecked}
                             onChange={() => handleToggleOption(group, option.id)}
-                            className="text-[#3D580B] focus:ring-[#3D580B] h-4 w-4 rounded"
+                            className="text-[#7A262E] focus:ring-[#7A262E] h-4 w-4 rounded"
                           />
                           <span className="text-[14px] font-medium">{option.name}</span>
                         </div>
                         {option.priceDeltaCents > 0 && (
-                          <span className="text-[13px] font-semibold text-[#63635D] tabular-nums">
+                          <span className="text-[13px] font-semibold text-[#64564E] tabular-nums">
                             +{formatCents(option.priceDeltaCents)}
                           </span>
                         )}
@@ -266,7 +266,7 @@ export function ModifierDialog({
 
           {/* Item Special Instructions / Note */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-medium text-[#282824]">
+            <label className="text-[13px] font-medium text-[#211814]">
               Line note (kitchen instructions)
             </label>
             <input
@@ -274,16 +274,16 @@ export function ModifierDialog({
               value={lineNote}
               onChange={(e) => setLineNote(e.target.value)}
               placeholder="e.g. Dressing on side, extra napkins"
-              className="h-[44px] px-3 rounded-md border border-[#DEDFD8] bg-[#FFFFFF] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#3D580B]"
+              className="h-[44px] px-3 rounded-md border border-[#E3DAD0] bg-[#FFFFFF] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#7A262E]"
             />
           </div>
         </div>
 
         {/* Footer with Updated Total and Actions */}
-        <div className="px-6 py-4 border-t border-[#DEDFD8] bg-[#F7F6F3] flex items-center justify-between gap-4">
+        <div className="px-6 py-4 border-t border-[#E3DAD0] bg-[#F8F4EE] flex items-center justify-between gap-4">
           <div>
-            <span className="text-[12px] text-[#63635D] block">Line total</span>
-            <span className="text-[18px] font-bold text-[#282824] tabular-nums">
+            <span className="text-[12px] text-[#64564E] block">Line total</span>
+            <span className="text-[18px] font-bold text-[#211814] tabular-nums">
               {formatCents(lineTotalCents)}
             </span>
           </div>
@@ -291,13 +291,13 @@ export function ModifierDialog({
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="h-[44px] px-4 rounded-md border border-[#DEDFD8] bg-[#FFFFFF] text-[14px] font-medium text-[#282824] hover:bg-[#F7F6F3] transition-colors"
+              className="h-[44px] px-4 rounded-md border border-[#E3DAD0] bg-[#FFFFFF] text-[14px] font-medium text-[#211814] hover:bg-[#F8F4EE] transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleSubmit}
-              className="h-[44px] px-6 rounded-md bg-[#3D580B] text-white text-[14px] font-semibold hover:bg-[#314609] transition-colors focus:outline-none focus:ring-2 focus:ring-[#3D580B]"
+              className="h-[44px] px-6 rounded-md bg-[#7A262E] text-white text-[14px] font-semibold hover:bg-[#611D24] transition-colors focus:outline-none focus:ring-2 focus:ring-[#7A262E]"
             >
               {editingLine ? 'Update item' : 'Add item'}
             </button>

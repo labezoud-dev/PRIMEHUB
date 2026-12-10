@@ -16,23 +16,23 @@ interface KdsTicketCardProps {
 
 const STATE_STYLES = {
   on_time: {
-    bg: 'bg-[#EAF5EE]',
-    stripe: 'bg-[#256044]',
-    text: 'text-[#256044]',
+    bg: 'bg-[#E9F4EE]',
+    stripe: 'bg-[#245C42]',
+    text: 'text-[#245C42]',
     label: 'On time',
     icon: Clock,
   },
   watch: {
-    bg: 'bg-[#FFF2D1]',
-    stripe: 'bg-[#825400]',
-    text: 'text-[#825400]',
+    bg: 'bg-[#FDF0D5]',
+    stripe: 'bg-[#8A5600]',
+    text: 'text-[#8A5600]',
     label: 'Watch',
     icon: AlarmClock,
   },
   late: {
-    bg: 'bg-[#FDECEC]',
-    stripe: 'bg-[#AD3030]',
-    text: 'text-[#AD3030]',
+    bg: 'bg-[#FCEBEB]',
+    stripe: 'bg-[#A82D2D]',
+    text: 'text-[#A82D2D]',
     label: 'Late',
     icon: AlertTriangle,
   },
@@ -64,7 +64,7 @@ export function KdsTicketCard({
     <div
       role="group"
       aria-label={`Ticket ${ticket.orderNumber}, ${sMeta.label}, ${elapsedStr} elapsed, ${style.label}`}
-      className="bg-[#FFFFFF] border border-[#DEDFD8] rounded-[10px] overflow-hidden flex flex-col"
+      className="bg-[#FFFFFF] border border-[#E3DAD0] rounded-[10px] overflow-hidden flex flex-col"
     >
       {/* Header band */}
       <div className={`min-h-[56px] px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-[#E3DAD0] ${style.bg}`}>
@@ -98,7 +98,7 @@ export function KdsTicketCard({
 
       {/* Prep Note */}
       {ticket.prepNote && (
-        <div className="px-3.5 py-2 bg-[#FFF2D1] border-t border-[#DEDFD8] flex items-start gap-2 text-[13px] italic text-[#825400]">
+        <div className="px-3.5 py-2 bg-[#FDF0D5] border-t border-[#E3DAD0] flex items-start gap-2 text-[13px] italic text-[#8A5600]">
           <StickyNote className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{ticket.prepNote}</span>
         </div>
@@ -111,7 +111,7 @@ export function KdsTicketCard({
             return (
               <div
                 key={line.id}
-                className="min-h-[48px] px-3.5 py-2.5 border-t border-[#DEDFD8] flex items-center justify-between gap-2 text-[#63635D]"
+                className="min-h-[48px] px-3.5 py-2.5 border-t border-[#E3DAD0] flex items-center justify-between gap-2 text-[#64564E]"
               >
                 <div className="flex items-baseline gap-2 min-w-0">
                   <span className="w-8 font-bold text-[18px] tabular-nums shrink-0 line-through">
@@ -121,7 +121,7 @@ export function KdsTicketCard({
                     {line.nameSnapshot}
                   </span>
                 </div>
-                <span className="px-1.5 py-0.5 rounded bg-[#FDECEC] text-[#AD3030] text-[11px] font-semibold uppercase shrink-0">
+                <span className="px-1.5 py-0.5 rounded bg-[#FCEBEB] text-[#A82D2D] text-[11px] font-semibold uppercase shrink-0">
                   VOID
                 </span>
               </div>
@@ -134,29 +134,29 @@ export function KdsTicketCard({
             return (
               <div
                 key={line.id}
-                className="min-h-[48px] px-3.5 py-2.5 border-t border-[#DEDFD8] flex items-start justify-between gap-2"
+                className="min-h-[48px] px-3.5 py-2.5 border-t border-[#E3DAD0] flex items-start justify-between gap-2"
               >
                 <div className="flex items-start gap-1 min-w-0">
-                  <span className={`w-9 font-bold text-[18px] tabular-nums shrink-0 ${isBumped ? 'text-[#63635D] line-through' : 'text-[#282824]'}`}>
+                  <span className={`w-9 font-bold text-[18px] tabular-nums shrink-0 ${isBumped ? 'text-[#64564E] line-through' : 'text-[#211814]'}`}>
                     {line.quantity}
                   </span>
                   <div className="min-w-0">
-                    <div className={`font-semibold text-[16px] leading-snug ${isBumped ? 'text-[#63635D] line-through' : 'text-[#282824]'}`}>
+                    <div className={`font-semibold text-[16px] leading-snug ${isBumped ? 'text-[#64564E] line-through' : 'text-[#211814]'}`}>
                       {line.nameSnapshot}
                     </div>
                     {line.selectedModifiers.map((m, idx) => (
-                      <div key={idx} className="text-[14px] text-[#63635D]">
+                      <div key={idx} className="text-[14px] text-[#64564E]">
                         + {m.optionName}
                       </div>
                     ))}
                     {line.lineNote && (
-                      <div className="text-[14px] italic text-[#3D580B]">
+                      <div className="text-[14px] italic text-[#7A262E]">
                         "{line.lineNote}"
                       </div>
                     )}
                   </div>
                 </div>
-                {isBumped && <Check className="w-[18px] h-[18px] text-[#256044] shrink-0 mt-0.5" />}
+                {isBumped && <Check className="w-[18px] h-[18px] text-[#245C42] shrink-0 mt-0.5" />}
               </div>
             );
           }
@@ -167,29 +167,29 @@ export function KdsTicketCard({
               type="button"
               aria-pressed={isBumped}
               onClick={() => onToggleLine?.(ticket.orderId, line.id, isBumped)}
-              className="w-full min-h-[48px] px-3.5 py-2.5 border-t border-[#DEDFD8] flex items-start justify-between gap-2 text-left hover:bg-[#F7F6F3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3D580B]"
+              className="w-full min-h-[48px] px-3.5 py-2.5 border-t border-[#E3DAD0] flex items-start justify-between gap-2 text-left hover:bg-[#F8F4EE] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7A262E]"
             >
               <div className="flex items-start gap-1 min-w-0">
-                <span className={`w-9 font-bold text-[18px] tabular-nums shrink-0 ${isBumped ? 'text-[#63635D] line-through' : 'text-[#282824]'}`}>
+                <span className={`w-9 font-bold text-[18px] tabular-nums shrink-0 ${isBumped ? 'text-[#64564E] line-through' : 'text-[#211814]'}`}>
                   {line.quantity}
                 </span>
                 <div className="min-w-0">
-                  <div className={`font-semibold text-[16px] leading-snug ${isBumped ? 'text-[#63635D] line-through' : 'text-[#282824]'}`}>
+                  <div className={`font-semibold text-[16px] leading-snug ${isBumped ? 'text-[#64564E] line-through' : 'text-[#211814]'}`}>
                     {line.nameSnapshot}
                   </div>
                   {line.selectedModifiers.map((m, idx) => (
-                    <div key={idx} className="text-[14px] text-[#63635D]">
+                    <div key={idx} className="text-[14px] text-[#64564E]">
                       + {m.optionName}
                     </div>
                   ))}
                   {line.lineNote && (
-                    <div className="text-[14px] italic text-[#3D580B]">
+                    <div className="text-[14px] italic text-[#7A262E]">
                       "{line.lineNote}"
                     </div>
                   )}
                 </div>
               </div>
-              {isBumped && <Check className="w-[18px] h-[18px] text-[#256044] shrink-0 mt-0.5" />}
+              {isBumped && <Check className="w-[18px] h-[18px] text-[#245C42] shrink-0 mt-0.5" />}
             </button>
           );
         })}
@@ -197,11 +197,11 @@ export function KdsTicketCard({
 
       {/* Footer */}
       {interactive && (
-        <div className="p-2.5 border-t border-[#DEDFD8] bg-[#FFFFFF]">
+        <div className="p-2.5 border-t border-[#E3DAD0] bg-[#FFFFFF]">
           <button
             type="button"
             onClick={() => onBumpTicket?.(ticket)}
-            className="w-full h-12 rounded-lg bg-[#282824] text-white font-sans font-semibold text-[15px] hover:bg-black transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D580B] focus-visible:ring-offset-2"
+            className="w-full h-12 rounded-lg bg-[#211814] text-white font-sans font-semibold text-[15px] hover:bg-black transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A262E] focus-visible:ring-offset-2"
           >
             <CheckCheck className="w-[18px] h-[18px]" />
             <span>Bump ticket</span>

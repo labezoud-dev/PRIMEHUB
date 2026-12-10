@@ -56,7 +56,7 @@ export function BarChart({ data, height = 240, title, desc }: BarChartProps) {
         role="img"
         aria-labelledby={`${titleId} ${descId}`}
         viewBox={`0 0 ${width} ${height}`}
-        style={{ width: '100%', height: `${height}px`, display: 'block', fontFamily: "'Outfit', sans-serif" }}
+        style={{ width: '100%', height: `${height}px`, display: 'block', fontFamily: "'DM Sans', sans-serif" }}
       >
         <title id={titleId}>{title}</title>
         <desc id={descId}>{desc}</desc>
@@ -73,14 +73,14 @@ export function BarChart({ data, height = 240, title, desc }: BarChartProps) {
                 x2={width - padRight}
                 y1={y}
                 y2={y}
-                stroke="#DEDFD8"
+                stroke="#E3DAD0"
                 strokeWidth={1}
               />
               <text
                 x={padLeft - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#63635D"
+                fill="#64564E"
                 fontSize={12}
               >
                 {label}
@@ -108,7 +108,7 @@ export function BarChart({ data, height = 240, title, desc }: BarChartProps) {
                 width={barW}
                 height={Math.max(0, barH)}
                 rx={4}
-                fill={isHovered ? '#314609' : '#3D580B'}
+                fill={isHovered ? '#611D24' : '#7A262E'}
                 initial={shouldReduceMotion ? false : { scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -124,7 +124,7 @@ export function BarChart({ data, height = 240, title, desc }: BarChartProps) {
                   x={padLeft + i * bandW + bandW / 2}
                   y={height - 6}
                   textAnchor="middle"
-                  fill="#63635D"
+                  fill="#64564E"
                   fontSize={12}
                 >
                   {d.label}
@@ -137,7 +137,7 @@ export function BarChart({ data, height = 240, title, desc }: BarChartProps) {
 
       {hoveredIdx !== null && data[hoveredIdx] && (
         <div
-          className="pointer-events-none absolute top-2 right-2 px-3 py-1.5 rounded-lg bg-white border border-[#DEDFD8] text-[12px] font-medium text-[#282824] tabular-nums"
+          className="pointer-events-none absolute top-2 right-2 px-3 py-1.5 rounded-lg bg-white border border-[#E3DAD0] text-[12px] font-medium text-[#211814] tabular-nums"
           style={{ boxShadow: '0 8px 24px rgba(35,30,20,0.14)' }}
         >
           {data[hoveredIdx].tooltipTitle} · {formatCents(data[hoveredIdx].valueCents)}
