@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F8F4EE;
+  --color-surface: #FFFFFF;
+  --color-primary: #211814;
+  --color-muted: #64564E;
+  --color-border: #E3DAD0;
+  --color-accent: #7A262E;
+  --color-accent-hover: #611D24;
+  --color-accent-tint: #F7ECEE;
+  --color-surface-warm: #EFE8DE;
+  --color-brass: #B8884A;
+  --color-espresso: #211814;
+  --color-espresso-soft: #31241E;
+
+  --color-ok: #245C42;
+  --color-ok-tint: #E9F4EE;
+  --color-warn: #8A5600;
+  --color-warn-tint: #FDF0D5;
+  --color-danger: #A82D2D;
+  --color-danger-tint: #FCEBEB;
+  --color-cat-sides: #8E735B;
+  --color-cat-desserts: #B06C3A;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #F8F4EE;
+  color: #211814;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Playfair Display for bistro headings, menu dish titles, and editorial branding */
+h1, h2, h3, .font-serif, .font-display, .font-fraunces {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans, .font-outfit {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle warm selection highlight */
+::selection {
+  background-color: #F7ECEE;
+  color: #7A262E;
+}
+
+/* Print Styles for clean monochrome receipts and Z-reports */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .print-root,
+  .print-root * {
+    visibility: visible !important;
+  }
+  .print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72mm;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
